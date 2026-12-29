@@ -9,97 +9,72 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Intense">
 <title>Intense</title>
-
-<!-- Fonts + the stylesheet (all visual design lives in styles.css) -->
+<!-- SAVE ALL FOUR FILES (index.html, style.css, app.js, lyrics.js) IN ONE FOLDER -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<!-- Safety net: keeps the app usable even if style.css is ever missing -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#121212;color:#f3f4fb;font-family:Inter,system-ui,sans-serif}
+button{background:none;border:0;color:inherit;cursor:pointer}img{display:block}
+.page{display:none}.page.active{display:block}.hidden{display:none!important}
+.songgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stile{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px}.stile img{width:100%;height:100%;object-fit:cover}
+header.app{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:0 14px;height:58px}
+.mini{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(calc(100% - 18px),602px)}
+nav.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);display:flex;height:66px}
+.full{position:fixed;inset:0;display:none}.full.open{display:block}
+</style>
 </head>
 <body>
-
-<!-- ============================================================
-     FILE MAP
-     index.html  → layout + player markup + YOUR MUSIC CATALOG (edit here)
-     styles.css  → every colour, tile, player style
-     app.js      → engine, tiles builder, player logic (no need to edit)
-     lyrics.js   → lyrics database (optional, safe to keep as-is)
-     ============================================================ -->
-
-<!-- Boot loader: rotating gyroscope, hides once the library is ready -->
 <div id="boot"><div class="bwrap"><div class="gyro"><i></i><i></i><i></i></div><div class="bl">Loading</div></div></div>
-
-<!-- Ambient Gemini-style flow, confined to the app column -->
 <div class="frame-bg"><canvas id="bgFlow"></canvas><div id="grain"></div></div>
 
 <div class="shell">
   <header class="app">
-    <div class="wordmark">
-      <img class="logo" id="brandLogo" src="https://files.catbox.moe/k1lflu.jpg" alt="Intense logo" referrerpolicy="no-referrer">
-      <span class="name">INTENSE</span>
-    </div>
+    <div class="wordmark"><img class="logo" id="brandLogo" src="https://files.catbox.moe/k1lflu.jpg" alt="Intense" referrerpolicy="no-referrer"><span class="name">INTENSE</span></div>
     <button class="hbtn" data-action="community" id="peopleBtn" aria-label="Community"></button>
     <button class="hbtn" data-action="nav" data-page="search" id="searchBtn" aria-label="Search"></button>
     <button class="hbtn" data-action="theme" id="themeBtn" aria-label="Theme"></button>
     <button class="hbtn" data-action="settings" id="gearBtn" aria-label="Settings"></button>
   </header>
-
   <main>
-    <!-- HOME · square tiles are injected into #songGrid from your catalog -->
     <section class="page active" id="page-home">
       <div class="chiprow" id="homeChips"></div>
       <div class="sechead"><span class="sect">Tonight’s rotation</span><span class="secmeta" id="homeCount"></span></div>
       <div class="songgrid" id="songGrid"></div>
-
       <div class="sechead"><span class="sect">Music from the Web</span><span class="secmeta" id="webCount">checking…</span></div>
       <div class="webvault"><div class="wscroll" id="webScroll"></div></div>
-
       <div class="sechead"><span class="sect">Spotify’s TTH</span><span class="secmeta">Today’s Top Hits</span></div>
       <div class="spotifybox">
-        <iframe id="spotifyEmbed" title="Spotify Today's Top Hits" src="https://open.spotify.com/embed/playlist/37i9dQZEVXbLRQDuT5tGpC?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <iframe title="Spotify Today's Top Hits" src="https://open.spotify.com/embed/playlist/37i9dQZEVXbLRQDuT5tGpC?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         <div class="sfoot"><p class="note">Spotify’s embed previews ~30s. For full-length tracks, open in Spotify.</p><button class="btn emb" data-action="open-spotify">Full in Spotify</button></div>
       </div>
-
       <div class="sechead"><span class="sect">Albums after dark</span><span class="secmeta">Tap to open</span></div>
       <div class="hscroll" id="homeAlbums"></div>
     </section>
-
-    <!-- LIBRARY -->
     <section class="page" id="page-library">
       <h1 class="ptitle">Library</h1>
       <div class="libtabs" id="libTabs"></div>
       <div class="field" style="margin-bottom:12px"><span id="qsIcon"></span><input id="quickSearch" placeholder="Quick search" data-input="quicksearch" autocomplete="off"></div>
-      <div class="libtools"><button class="pill" data-action="favfilter" id="favFilterBtn"></button><span style="flex:1"></span><button class="pill" data-action="sortcycle" id="sortBtn"></button><button class="pill" data-action="viewtoggle" id="viewBtn" aria-label="View"></button></div>
+      <div class="libtools"><button class="pill" data-action="favfilter" id="favFilterBtn"></button><span style="flex:1"></span><button class="pill" data-action="sortcycle" id="sortBtn"></button><button class="pill" data-action="viewtoggle" id="viewBtn"></button></div>
       <div id="libContent"></div>
     </section>
-
-    <!-- SEARCH -->
     <section class="page" id="page-search">
       <h1 class="ptitle">Search</h1><p class="psub">Match tracks by mood, image, or live web music news.</p>
       <div class="seg" id="searchSeg"></div>
-      <div id="smartPanel">
-        <div class="matchrow">
-          <div class="field"><span id="matchIcon"></span><input id="vibeInput" placeholder="Describe a vibe (e.g. neon drive at 2am)" autocomplete="off"></div>
-          <button class="sqbtn" data-action="vibe-image" id="imgBtn" aria-label="Match from image"></button>
-          <button class="gobtn" data-action="match">Match</button>
-        </div>
-        <div class="chiprow" id="vibeChips"></div>
-        <div id="searchResults"></div>
-      </div>
+      <div id="smartPanel"><div class="matchrow"><div class="field"><span id="matchIcon"></span><input id="vibeInput" placeholder="Describe a vibe (e.g. neon drive at 2am)" autocomplete="off"></div><button class="sqbtn" data-action="vibe-image" id="imgBtn"></button><button class="gobtn" data-action="match">Match</button></div><div class="chiprow" id="vibeChips"></div><div id="searchResults"></div></div>
       <div id="livePanel" class="hidden"></div>
     </section>
-
-    <!-- DOWNLOAD -->
     <section class="page" id="page-download">
-      <h1 class="ptitle">Download</h1><p class="psub">Take Intense offline. Web/CC tracks save from source, previews render to WAV, uploads keep their original file.</p>
+      <h1 class="ptitle">Download</h1><p class="psub">Take Intense offline.</p>
       <div class="sechead" style="margin-top:4px"><span class="sect">All tracks</span><span class="secmeta" id="dlCount"></span></div>
       <div id="dlList"></div><p class="note" id="dlNote"></p>
     </section>
-
-    <!-- STUDIO · your own uploads -->
     <section class="page" id="page-studio">
-      <h1 class="ptitle">Studio</h1><p class="psub">Bring your own sound. Imported tracks play with the full transport, queue, scrolling lyrics and downloads.</p>
-      <div class="dropzone" id="dropzone" data-action="import"><div class="dzic" id="dzIcon"></div><h3>Drop audio files here</h3><p>MP3, WAV, OGG, M4A, FLAC — or tap to browse.<br>Stored privately on this device.</p></div>
+      <h1 class="ptitle">Studio</h1><p class="psub">Bring your own sound.</p>
+      <div class="dropzone" id="dropzone" data-action="import"><div class="dzic" id="dzIcon"></div><h3>Drop audio files here</h3><p>MP3, WAV, OGG, M4A, FLAC — or tap to browse.</p></div>
       <div class="sechead"><span class="sect">Your uploads</span><span class="secmeta" id="uploadCount"></span></div>
       <div id="uploadList"></div>
       <div class="sechead"><span class="sect">Device storage</span><span class="secmeta" id="storageLabel"></span></div>
@@ -108,179 +83,97 @@
   </main>
 </div>
 
-<!-- ============================================================
-     PLAYER — DO NOT EDIT BELOW THIS LINE (mini + full player)
-     Everything here is wired in app.js. Changing ids/classes will
-     break playback, the loader, the waveform or the lyrics scroll.
-     ============================================================ -->
+<!-- resume-after-exit chip -->
+<div id="resumeChip" class="hidden"><span id="resumeTxt"></span><button class="btn emb" data-action="resume-session">Resume</button><button class="rx" data-action="dismiss-resume" aria-label="Dismiss">×</button></div>
+
+<!-- PLAYER (do not edit) -->
 <div class="mini" id="mini">
   <div class="mtop"><span class="sp"></span>
+    <button class="pipbtn" data-action="pip" id="pipBtn" aria-label="Picture in picture"></button>
     <button class="eqbtn" id="eqBtn" data-action="mute" aria-label="Mute"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="slash" id="eqSlash"></span></button>
     <button class="planebtn" data-action="share" id="shareBtn" aria-label="Share"></button>
   </div>
   <div class="mmain">
-    <span class="artwrap" id="miniArtWrap"><img class="art" id="miniArt" alt="" data-action="open-full"><span class="vdots"><span class="col"><i></i><i></i><i></i><i></i><i></i></span></span></span>
+    <span class="artwrap" id="miniArtWrap"><img class="art" id="miniArt" alt=""><span class="seekflash" id="miniFlash"></span><span class="vdots"><span class="col"><i></i><i></i><i></i><i></i><i></i></span></span></span>
     <div class="meta" data-action="open-full"><div class="t" id="miniTitle">—</div><div class="a" id="miniArtist">—</div></div>
-    <div class="transport">
-      <button class="tbtn" data-action="prev" id="prevBtn" aria-label="Previous"></button>
-      <button class="tbtn main" data-action="playpause" id="playBtn" aria-label="Play or pause"></button>
-      <button class="tbtn" data-action="next" id="nextBtn" aria-label="Next"></button>
-    </div>
+    <div class="transport"><button class="tbtn" data-action="prev" id="prevBtn"></button><button class="tbtn main" data-action="playpause" id="playBtn"></button><button class="tbtn" data-action="next" id="nextBtn"></button></div>
   </div>
-  <div class="seekwrap"><span class="time" id="timeCur">0:00</span>
-    <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Seek"><div class="rail"><div class="fill" id="seekFill"></div><div class="knob" id="seekKnob"></div></div><div class="tip" id="seekTip">0:00</div></div>
-    <span class="time r" id="timeDur">0:00</span></div>
+  <div class="seekwrap"><span class="time" id="timeCur">0:00</span><div class="seek" id="seek" role="slider" tabindex="0"><div class="rail"><div class="fill" id="seekFill"></div><div class="knob" id="seekKnob"></div></div><div class="tip" id="seekTip">0:00</div></div><span class="time r" id="timeDur">0:00</span></div>
 </div>
-
 <nav class="bnav" id="bnav"></nav>
-
 <div class="full" id="full"><div class="fp-bg"></div><div class="fp-in">
-  <div class="fp-top">
-    <button class="hbtn" data-action="close-full" id="fpClose" aria-label="Close"></button>
-    <div class="fp-seg"><button class="on" data-action="fp-tab" data-t="player" id="segPlayer">Player</button><button data-action="fp-tab" data-t="lyric" id="segLyric">Lyric</button></div>
-    <button class="hbtn" data-action="menu-current" id="fpMenuBtn" aria-label="More"></button>
-  </div>
+  <div class="fp-top"><button class="hbtn" data-action="close-full" id="fpClose"></button><div class="fp-seg"><button class="on" data-action="fp-tab" data-t="player" id="segPlayer">Player</button><button data-action="fp-tab" data-t="lyric" id="segLyric">Lyric</button></div><button class="hbtn" data-action="menu-current" id="fpMenuBtn"></button></div>
   <div class="fp-stage">
-    <div class="fp-view on" id="viewPlayer">
-      <div class="covercard" id="coverCard" tabindex="0" aria-label="Song artwork. Swipe horizontally for waveform.">
-        <img id="fpArt" alt=""><canvas id="fpWave"></canvas><canvas id="fpSpectrum"></canvas>
-        <span class="vdots"><span class="col"><i></i><i></i><i></i><i></i><i></i></span></span>
-        <img class="atmos" id="atmosBadge" src="https://files.catbox.moe/tcbwyo.png" alt="Dolby Atmos" onerror="this.style.display='none'">
-        <div class="cv-dots"><i id="dotCover" class="on"></i><i id="dotWave"></i></div>
-      </div>
-    </div>
-    <div class="fp-view" id="viewLyric"><div class="lyricbox"><div class="lyricscroll" id="lyricScroll"><div class="lyricload">Loading lyrics…</div></div><div class="lyriclabel" id="lyricLabel" data-action="lyric-verify" title="Open lyrics verifier"></div></div></div>
-    <div class="fp-titlerow"><div class="tt"><h2 id="fpTitle">—</h2><div class="aa" id="fpArtist">—</div></div><button class="heartbtn" data-action="heart-save" id="fpHeart" aria-label="Save to playlist"></button></div>
-    <div class="fp-seekwrap">
-      <div class="seek" id="fpSeek" role="slider" tabindex="0" aria-label="Seek"><div class="rail"><div class="fill" id="fpSeekFill"></div><div class="knob" id="fpSeekKnob"></div></div><div class="tip" id="fpSeekTip">0:00</div></div>
-      <div class="fp-times"><span id="fpTimeCur">0:00</span><span id="fpTimeDur">0:00</span></div>
-    </div>
-    <div class="fp-controls">
-      <button class="cb" data-action="smart-shuffle" id="fpShuffle" aria-label="Smart shuffle"></button>
-      <button class="cb" data-action="prev" id="fpPrev" aria-label="Previous"></button>
-      <button class="fp-play" data-action="playpause" id="fpPlay" aria-label="Play or pause"></button>
-      <button class="cb" data-action="next" id="fpNext" aria-label="Next"></button>
-      <button class="cb" data-action="open-queue" id="fpQueue" aria-label="Queue"></button>
-    </div>
+    <div class="fp-view on" id="viewPlayer"><div class="covercard" id="coverCard" tabindex="0"><img id="fpArt" alt=""><canvas id="fpWave"></canvas><canvas id="fpSpectrum"></canvas><span class="seekflash big" id="fpFlash"></span><span class="vdots"><span class="col"><i></i><i></i><i></i><i></i><i></i></span></span><img class="atmos" src="https://files.catbox.moe/tcbwyo.png" alt="Dolby Atmos" onerror="this.style.display='none'"><div class="cv-dots"><i id="dotCover" class="on"></i><i id="dotWave"></i></div></div></div>
+    <div class="fp-view" id="viewLyric"><div class="lyricbox"><div class="lyricscroll" id="lyricScroll"><div class="lyricload">Loading lyrics…</div></div><div class="lyriclabel" id="lyricLabel" data-action="lyric-verify"></div></div></div>
+    <div class="fp-titlerow"><div class="tt"><h2 id="fpTitle">—</h2><div class="aa" id="fpArtist">—</div></div><button class="heartbtn" data-action="heart-save" id="fpHeart"></button></div>
+    <div class="fp-seekwrap"><div class="seek" id="fpSeek" role="slider" tabindex="0"><div class="rail"><div class="fill" id="fpSeekFill"></div><div class="knob" id="fpSeekKnob"></div></div><div class="tip" id="fpSeekTip">0:00</div></div><div class="fp-times"><span id="fpTimeCur">0:00</span><span id="fpTimeDur">0:00</span></div></div>
+    <div class="fp-controls"><button class="cb" data-action="smart-shuffle" id="fpShuffle"></button><button class="cb" data-action="prev" id="fpPrev"></button><button class="fp-play" data-action="playpause" id="fpPlay"></button><button class="cb" data-action="next" id="fpNext"></button><button class="cb" data-action="open-queue" id="fpQueue"></button></div>
   </div>
 </div></div>
-
 <div class="scrim" id="scrim" data-action="sheet-close"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div class="sh-head"><h3 id="sheetTitle">—</h3><button class="hbtn" data-action="sheet-close" id="sheetClose" aria-label="Close"></button></div><div class="sh-body" id="sheetBody"></div></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="sh-head"><h3 id="sheetTitle">—</h3><button class="hbtn" data-action="sheet-close" id="sheetClose"></button></div><div class="sh-body" id="sheetBody"></div></div>
 <div id="toast"><span class="tmsg" id="toastMsg"></span><button class="tact hidden" id="toastAct"></button></div>
 <div id="ytHost"><div id="ytPlayer"></div></div>
+<div id="pipHost"></div>
 <input type="file" id="importInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac,.opus" multiple class="hidden">
 <input type="file" id="vibeImage" accept="image/*" class="hidden">
-<noscript><p style="padding:20px;text-align:center">Intense needs JavaScript to play.</p></noscript>
-<!-- ===================== END PLAYER ===================== -->
 
-
-<!-- ============================================================
-     ★★★  YOUR MUSIC CATALOG — THE ONLY BLOCK YOU EDIT  ★★★
-     ============================================================
-     Every object below becomes ONE SQUARE TILE automatically.
-     Add a link → a tile appears in the grid, Library, Search,
-     Download and the player. No other file needs touching.
-
-     ── COPY THIS TEMPLATE, PASTE IT BEFORE THE CLOSING "];" ──
-
-     {
-       id:    "x1",                 // REQUIRED · unique short name (no spaces)
-       title: "Song Name",          // REQUIRED · shown on the tile
-       artist:"Artist Name",        // REQUIRED · shown under the title
-       url:   "https://files.catbox.moe/xxxxx.m4a",  // REQUIRED · direct audio link
-       album: "Album or Single",    // optional · groups the Albums row
-       dur:   210,                  // optional · seconds (auto-corrects on load)
-       pal:   3,                    // optional · colour 0-9 (tile gradient)
-       style: 2,                    // optional · cover art 0-5
-                                    //   0 vinyl · 1 sunset · 2 skyline
-                                    //   3 waves · 4 orb   · 5 dots
-       cover: "https://…/art.jpg",  // optional · real cover image URL
-       bpm:   110,                  // optional · drives the waveform pulse
-       energy:0.7,                  // optional · 0.0-1.0 waveform intensity
-       region:"in",                 // optional · us/uk/in/fr/kr/br/xx (Smart Shuffle)
-       tags:  ["night","drive"],    // optional · filters + Smart Match
-                                    //   night drive focus energy chill warm
-                                    //   calm soft emotional fun rock phonk
-       box:   "main",               // optional · "main" = square grid (default)
-                                    //            "web"  = Music from the Web vault
-       kind:  "stream",             // optional · "stream" direct file (default)
-                                    //            "yt"     YouTube link
-                                    //            "demo"   built-in preview, no url
-       credit:"CC-BY · Author"      // optional · shown in the Web vault
-     },
-
-     ── YOUTUBE TILE ──
-     { id:"y1", title:"Song", artist:"Artist", kind:"yt",
-       url:"https://youtu.be/VIDEO_ID", pal:5, style:4, tags:["energy"] },
-
-     ── WEB / FREE-SOURCE TILE (goes in the Web vault) ──
-     { id:"w9", title:"Song", artist:"Artist", box:"web",
-       url:"https://archive.org/download/…/file.mp3",
-       cover:"https://archive.org/services/img/ITEM_ID",
-       credit:"CC BY · Label", tags:["chill"] },
-
-     ── DELETE A TILE ──  remove its whole { … }, block.
-     ── REORDER TILES ── move the blocks up/down; the grid follows.
-     ============================================================ -->
+<!-- ★★★ MUSIC CATALOG — add tiles here ★★★ -->
 <script>
-window.INTENSE_SONGS = [
-
-  /* ───────── GROUP 1 · YOUR DIRECT LINKS (square grid) ───────── */
-  { id:"d2",  title:"Midnight City",            artist:"M83",                                   album:"Hurry Up, We're Dreaming", dur:244, pal:6, style:2, bpm:105, energy:.8,  region:"fr", tags:["night","neon","drive","synth"], url:"https://files.catbox.moe/torw30.m4a" },
-  { id:"s1",  title:"Don't Chart",              artist:"Cardi B",                               album:"Grand Theft Auto VI: The Album", dur:120, pal:0, style:2, bpm:140, energy:.95, region:"us", tags:["energy","night","drive"], url:"https://files.catbox.moe/kr3lc5.m4a" },
-  { id:"s2",  title:"Go Easy",                  artist:"Dua Lipa",                              album:"Grand Theft Auto VI: The Album", dur:200, pal:5, style:1, bpm:118, energy:.7,  region:"uk", tags:["drive","chill","night"], url:"https://files.catbox.moe/94zh1i.m4a" },
-  { id:"s3",  title:"Power Trip",               artist:"JENNIE",                                album:"Grand Theft Auto VI: The Album", dur:180, pal:2, style:4, bpm:126, energy:.85, region:"kr", tags:["energy","night","neon"], url:"https://files.catbox.moe/d43dz5.m4a" },
-  { id:"s4",  title:"Flower In A Hurricane",    artist:"Justice, Tame Impala, SZA",             album:"Grand Theft Auto VI: The Album", dur:260, pal:3, style:3, bpm:112, energy:.75, region:"fr", tags:["groove","energy","warm"], url:"https://files.catbox.moe/0b8uio.mp3" },
-  { id:"s5",  title:"Blood In Your Eyes",       artist:"Tove Lo",                               album:"Grand Theft Auto VI: The Album", dur:161, pal:7, style:0, bpm:124, energy:.8,  region:"se", tags:["night","neon","energy"], url:"https://files.catbox.moe/x04ie6.m4a" },
-  { id:"s6",  title:"Burn This Shit Down",      artist:"Travis Scott",                          album:"Grand Theft Auto VI: The Album", dur:200, pal:6, style:2, bpm:140, energy:.95, region:"us", tags:["energy","night","drive"], url:"https://files.catbox.moe/pd8y01.m4a" },
-  { id:"s7",  title:"Macacoa 2000",             artist:"Rauw Alejandro",                        album:"Grand Theft Auto VI: The Album", dur:173, pal:4, style:1, bpm:96,  energy:.7,  region:"pr", tags:["warm","groove","chill"], url:"https://files.catbox.moe/k0w7wa.m4a" },
-  { id:"s8",  title:"That's It",                artist:"Yung Lean, Future, Metro Boomin",       album:"Grand Theft Auto VI: The Album", dur:180, pal:8, style:5, bpm:132, energy:.85, region:"se", tags:["night","drive"], url:"https://files.catbox.moe/t6nmdf.m4a" },
-  { id:"s9",  title:"Vailiyan De Sardar",       artist:"Jasmine Sandlas & Shashwat Sachdev",    album:"Avengers: Doomsday", dur:200, pal:9, style:2, bpm:100, energy:.9,  region:"in", tags:["energy","groove"], url:"https://files.catbox.moe/6m5fxo.m4a" },
-  { id:"s10", title:"Nazr-E-Karam",             artist:"Aditya Rikhari, Shreya Ghoshal",        album:"Between Distances", dur:237, pal:1, style:4, bpm:88,  energy:.4,  region:"in", tags:["chill","warm","soft","emotional"], url:"https://files.catbox.moe/ijuqor.m4a" },
-  { id:"s11", title:"Dilruba Dilnasheen",       artist:"Rito Riba & Siddhant Kaushal",          album:"Dilfek", dur:210, pal:4, style:1, bpm:92, energy:.45, region:"in", tags:["chill","warm","soft"], url:"https://files.catbox.moe/fo34ws.m4a" },
-  { id:"s12", title:"Mangal Rang",              artist:"A.R. Rahman, Arijit Singh",             album:"Ramayana", dur:240, pal:0, style:4, bpm:80, energy:.5, region:"in", tags:["emotional","warm"], url:"https://files.catbox.moe/ym3knb.m4a" },
-  { id:"s13", title:"Arz Kiya Hai",             artist:"Anuv Jain",                             album:"Coke Studio Bharat", dur:294, pal:8, style:3, bpm:84, energy:.4, region:"in", tags:["chill","soft","emotional"], url:"https://files.catbox.moe/cx6ww5.m4a" },
-  { id:"s14", title:"Swami Pardesh",            artist:"Suraj Tratak, Uday Singh Rawat",        album:"Bheji Bhula", dur:220, pal:3, style:5, bpm:98, energy:.7, region:"in", tags:["groove","energy"], url:"https://files.catbox.moe/vwcusc.m4a" },
-  { id:"s15", title:"Main Nikla Gaddi Leke",    artist:"Udit Narayan",                          album:"Gadar 2", dur:240, pal:6, style:2, bpm:105, energy:.85, region:"in", tags:["energy","drive","fun"], url:"https://files.catbox.moe/29n27t.m4a" },
-  { id:"s16", title:"Montagem Zora",            artist:"WUYS & KIT",                            album:"Montagem Zora", dur:150, pal:2, style:0, bpm:130, energy:.95, region:"br", tags:["energy","night","phonk","drive"], url:"https://files.catbox.moe/707h8l.m4a" },
-
-  /* ───────── GROUP 2 · BUILT-IN PREVIEWS (no link needed) ─────────
-     kind:"demo" = Intense synthesises a short instrumental preview.
-     Safe to delete this whole group once you have enough real links. */
-  { id:"d1",  title:"Blinding Lights", artist:"The Weeknd",        album:"After Hours",                  kind:"demo", dur:201, pal:0, style:2, bpm:114, energy:.9,  region:"ca", tags:["drive","night","neon","energy"] },
-  { id:"d3",  title:"Nightcall",       artist:"Kavinsky",          album:"OutRun",                       kind:"demo", dur:258, pal:2, style:0, bpm:96,  energy:.6,  region:"fr", tags:["drive","night","synth"] },
-  { id:"d4",  title:"Sunset Lover",    artist:"Petit Biscuit",     album:"Petit Biscuit",                kind:"demo", dur:236, pal:4, style:1, bpm:91,  energy:.4,  region:"fr", tags:["chill","warm","calm","soft"] },
-  { id:"d5",  title:"Ocean Drive",     artist:"Duke Dumont",       album:"Blase Boys Club",              kind:"demo", dur:207, pal:1, style:3, bpm:115, energy:.7,  region:"uk", tags:["drive","chill","night"] },
-  { id:"d6",  title:"Innerbloom",      artist:"RÜFÜS DU SOL",      album:"Bloom",                        kind:"demo", dur:238, pal:8, style:4, bpm:110, energy:.55, region:"au", tags:["focus","emotional","night"] },
-  { id:"d7",  title:"Strobe",          artist:"deadmau5",          album:"For Lack of a Better Name",    kind:"demo", dur:254, pal:5, style:4, bpm:128, energy:.65, region:"ca", tags:["focus","night"] },
-  { id:"d8",  title:"Redbone",         artist:"Childish Gambino",  album:"Awaken, My Love!",             kind:"demo", dur:227, pal:7, style:1, bpm:82,  energy:.45, region:"us", tags:["chill","groove","warm"] },
-  { id:"d9",  title:"Weightless",      artist:"Marconi Union",     album:"Ambient Transmissions Vol. 2", kind:"demo", dur:245, pal:9, style:3, bpm:60,  energy:.15, region:"uk", tags:["calm","focus","soft"] },
-  { id:"d10", title:"Electric Feel",   artist:"MGMT",              album:"Oracular Spectacular",         kind:"demo", dur:229, pal:3, style:5, bpm:103, energy:.85, region:"us", tags:["energy","groove","fun"] },
-
-  /* ───────── GROUP 3 · MUSIC FROM THE WEB (box:"web") ─────────
-     These land in the single-tile scrolling vault, not the grid.
-     Every link is reachability-checked before it is shown. */
-  { id:"w1", title:"Vobla Fish",   artist:"Faris", album:"Vobla Fish · Deep-X", box:"web", dur:486, pal:8, style:4, bpm:124, energy:.7, region:"ru", tags:["night"], url:"https://archive.org/download/deepx301/deepx301-01_-_Faris_-_Vobla_Fish.mp3", cover:"https://archive.org/download/deepx301/deepx301.jpg", credit:"CC BY-NC-SA 4.0 · Deep-X" },
-  { id:"w2", title:"Autumn Drop",  artist:"Faris", album:"Vobla Fish · Deep-X", box:"web", dur:320, pal:1, style:3, bpm:122, energy:.6, region:"ru", tags:["chill"], url:"https://archive.org/download/deepx301/deepx301-02_-_Faris_-_Autumn_Drop.mp3", cover:"https://archive.org/download/deepx301/deepx301.jpg", credit:"CC BY-NC-SA 4.0 · Deep-X" },
-  { id:"w3", title:"Lose Control", artist:"Faris", album:"Vobla Fish · Deep-X", box:"web", dur:318, pal:2, style:0, bpm:126, energy:.8, region:"ru", tags:["energy"], url:"https://archive.org/download/deepx301/deepx301-03_-_Faris_-_Lose_Control.mp3", cover:"https://archive.org/download/deepx301/deepx301.jpg", credit:"CC BY-NC-SA 4.0 · Deep-X" },
-  { id:"w4", title:"Mother's Journey", artist:"Faris", album:"Vobla Fish · Deep-X", box:"web", dur:390, pal:6, style:5, bpm:120, energy:.6, region:"ru", tags:["focus"], url:"https://archive.org/download/deepx301/deepx301-04_-_Faris_-_Mothers_Journey.mp3", cover:"https://archive.org/download/deepx301/deepx301.jpg", credit:"CC BY-NC-SA 4.0 · Deep-X" },
-  { id:"w5", title:"returning from the ocean", artist:"Kuzb", album:"digitalbiotope", box:"web", dur:1107, pal:9, style:3, bpm:90, energy:.4, region:"fr", tags:["calm"], url:"https://archive.org/download/db049_Kuzb_returning_from_the_ocean/db049_Kuzb_returning_from_the_ocean_vbr.mp3", cover:"https://archive.org/services/img/db049_Kuzb_returning_from_the_ocean", credit:"CC BY-NC-SA 3.0 · Kuzb" },
-  { id:"c1", title:"Carefree",                artist:"Kevin MacLeod", album:"Royalty-Free · CC-BY", box:"web", dur:180, pal:4, style:1, bpm:100, energy:.5,  region:"us", tags:["chill","warm"], url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3", credit:"CC-BY · incompetech.com" },
-  { id:"c2", title:"Cipher",                  artist:"Kevin MacLeod", album:"Royalty-Free · CC-BY", box:"web", dur:200, pal:6, style:5, bpm:120, energy:.7,  region:"us", tags:["night","drive"], url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher.mp3", credit:"CC-BY · incompetech.com" },
-  { id:"c3", title:"Electrodoodle",           artist:"Kevin MacLeod", album:"Royalty-Free · CC-BY", box:"web", dur:160, pal:3, style:5, bpm:128, energy:.85, region:"us", tags:["energy","fun"], url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Electrodoodle.mp3", credit:"CC-BY · incompetech.com" },
-  { id:"c4", title:"Vibe Ace",                artist:"Kevin MacLeod", album:"Royalty-Free · CC-BY", box:"web", dur:190, pal:7, style:1, bpm:96,  energy:.55, region:"us", tags:["chill","groove"], url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Vibe%20Ace.mp3", credit:"CC-BY · incompetech.com" },
-  { id:"c5", title:"Sneaky Snitch",           artist:"Kevin MacLeod", album:"Royalty-Free · CC-BY", box:"web", dur:150, pal:9, style:3, bpm:110, energy:.5,  region:"us", tags:["chill","fun"], url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3", credit:"CC-BY · incompetech.com" },
-  { id:"c6", title:"Monkeys Spinning Monkeys",artist:"Kevin MacLeod", album:"Royalty-Free · CC-BY", box:"web", dur:140, pal:4, style:5, bpm:120, energy:.7,  region:"us", tags:["fun","energy"], url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3", credit:"CC-BY · incompetech.com" },
-  { id:"c7", title:"Wallpaper",               artist:"Kevin MacLeod", album:"Royalty-Free · CC-BY", box:"web", dur:210, pal:1, style:3, bpm:90,  energy:.4,  region:"us", tags:["calm","focus"], url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3", credit:"CC-BY · incompetech.com" },
-  { id:"c8", title:"Hitman",                  artist:"Kevin MacLeod", album:"Royalty-Free · CC-BY", box:"web", dur:180, pal:2, style:2, bpm:128, energy:.85, region:"us", tags:["night","drive"], url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/HITMAN.mp3", credit:"CC-BY · incompetech.com" }
-
-  /* ★ PASTE YOUR NEW TILE HERE ★  (remember the comma above) */
-
+const CATALOG=[
+ {id:"d2",title:"Midnight City",artist:"M83",album:"Hurry Up, We're Dreaming",dur:244,pal:6,style:2,bpm:105,energy:.8,region:"fr",tags:["night","neon","drive"],url:"https://files.catbox.moe/torw30.m4a"},
+ {id:"s1",title:"Don't Chart",artist:"Cardi B",album:"GTA VI: The Album",dur:120,pal:0,style:2,bpm:140,energy:.95,region:"us",tags:["energy","night","drive"],url:"https://files.catbox.moe/kr3lc5.m4a"},
+ {id:"s2",title:"Go Easy",artist:"Dua Lipa",album:"GTA VI: The Album",dur:200,pal:5,style:1,bpm:118,energy:.7,region:"uk",tags:["drive","chill","night"],url:"https://files.catbox.moe/94zh1i.m4a"},
+ {id:"s3",title:"Power Trip",artist:"JENNIE",album:"GTA VI: The Album",dur:180,pal:2,style:4,bpm:126,energy:.85,region:"kr",tags:["energy","night","neon"],url:"https://files.catbox.moe/d43dz5.m4a"},
+ {id:"s4",title:"Flower In A Hurricane",artist:"Justice, Tame Impala, SZA",album:"GTA VI: The Album",dur:260,pal:3,style:3,bpm:112,energy:.75,region:"fr",tags:["groove","energy","warm"],url:"https://files.catbox.moe/0b8uio.mp3"},
+ {id:"s5",title:"Blood In Your Eyes",artist:"Tove Lo",album:"GTA VI: The Album",dur:161,pal:7,style:0,bpm:124,energy:.8,region:"se",tags:["night","neon","energy"],url:"https://files.catbox.moe/x04ie6.m4a"},
+ {id:"s6",title:"Burn This Shit Down",artist:"Travis Scott",album:"GTA VI: The Album",dur:200,pal:6,style:2,bpm:140,energy:.95,region:"us",tags:["energy","night","drive"],url:"https://files.catbox.moe/pd8y01.m4a"},
+ {id:"s7",title:"Macacoa 2000",artist:"Rauw Alejandro",album:"GTA VI: The Album",dur:173,pal:4,style:1,bpm:96,energy:.7,region:"pr",tags:["warm","groove","chill"],url:"https://files.catbox.moe/k0w7wa.m4a"},
+ {id:"s8",title:"That's It",artist:"Yung Lean, Future, Metro Boomin",album:"GTA VI: The Album",dur:180,pal:8,style:5,bpm:132,energy:.85,region:"se",tags:["night","drive"],url:"https://files.catbox.moe/t6nmdf.m4a"},
+ {id:"s9",title:"Vailiyan De Sardar",artist:"Jasmine Sandlas & Shashwat Sachdev",album:"Avengers: Doomsday",dur:200,pal:9,style:2,bpm:100,energy:.9,region:"in",tags:["energy","groove"],url:"https://files.catbox.moe/6m5fxo.m4a"},
+ {id:"s10",title:"Nazr-E-Karam",artist:"Aditya Rikhari, Shreya Ghoshal",album:"Between Distances",dur:237,pal:1,style:4,bpm:88,energy:.4,region:"in",tags:["chill","warm","soft","emotional"],url:"https://files.catbox.moe/ijuqor.m4a"},
+ {id:"s11",title:"Dilruba Dilnasheen",artist:"Rito Riba & Siddhant Kaushal",album:"Dilfek",dur:210,pal:4,style:1,bpm:92,energy:.45,region:"in",tags:["chill","warm","soft"],url:"https://files.catbox.moe/fo34ws.m4a"},
+ {id:"s12",title:"Mangal Rang",artist:"A.R. Rahman, Arijit Singh",album:"Ramayana",dur:240,pal:0,style:4,bpm:80,energy:.5,region:"in",tags:["emotional","warm"],url:"https://files.catbox.moe/ym3knb.m4a"},
+ {id:"s13",title:"Arz Kiya Hai",artist:"Anuv Jain",album:"Coke Studio Bharat",dur:294,pal:8,style:3,bpm:84,energy:.4,region:"in",tags:["chill","soft","emotional"],url:"https://files.catbox.moe/cx6ww5.m4a"},
+ {id:"s14",title:"Swami Pardesh",artist:"Suraj Tratak, Uday Singh Rawat",album:"Bheji Bhula",dur:220,pal:3,style:5,bpm:98,energy:.7,region:"in",tags:["groove","energy"],url:"https://files.catbox.moe/vwcusc.m4a"},
+ {id:"s15",title:"Main Nikla Gaddi Leke",artist:"Udit Narayan",album:"Gadar 2",dur:240,pal:6,style:2,bpm:105,energy:.85,region:"in",tags:["energy","drive","fun"],url:"https://files.catbox.moe/29n27t.m4a"},
+ {id:"s16",title:"Montagem Zora",artist:"WUYS & KIT",album:"Montagem Zora",dur:150,pal:2,style:0,bpm:130,energy:.95,region:"br",tags:["energy","night","phonk"],url:"https://files.catbox.moe/707h8l.m4a"},
+ /* new additions */
+ {id:"s17",title:"Gehra Hua",artist:"Shashwat Sachdev, Arijit Singh",album:"Dhurandhar",dur:250,pal:0,style:1,bpm:90,energy:.5,region:"in",tags:["emotional","warm","romantic"],url:"https://files.catbox.moe/ak3mdj.m4a"},
+ {id:"s18",title:"Pal Pal",artist:"Afusic, Talwiinder",album:"Pal Pal",dur:200,pal:7,style:1,bpm:95,energy:.5,region:"in",tags:["chill","romantic","soft","warm"],url:"https://files.catbox.moe/m8gcr4.m4a"},
+ {id:"s19",title:"Hum Pyar Karne Wale",artist:"Anuradha Paudwal, Udit Narayan",album:"Dil",dur:300,pal:4,style:1,bpm:90,energy:.5,region:"in",tags:["romantic","warm","emotional"],url:"https://files.catbox.moe/8b2njl.m4a"},
+ {id:"s20",title:"Kalyani",artist:"Towa Das Chakraborty",album:"Kalyani",dur:240,pal:8,style:3,bpm:95,energy:.5,region:"in",tags:["emotional","folk","warm"],url:"https://files.catbox.moe/9xu4bw.m4a"},
+ {id:"s21",title:"Zubeen Garg Tribute Mashup",artist:"Zubeen Garg",album:"Tribute",dur:300,pal:9,style:3,bpm:100,energy:.6,region:"in",tags:["emotional","folk","tribute"],url:"https://files.catbox.moe/psnequ.m4a"},
+ {id:"s22",title:"Kore Pora Aahi",artist:"Neel Akash, Rahul Gautam Sharma",album:"Roi Roi Binale",dur:240,pal:3,style:3,bpm:90,energy:.5,region:"in",tags:["emotional","folk","soft"],url:"https://files.catbox.moe/5u1rrd.m4a"},
+ {id:"s23",title:"Janmoni 2008",artist:"Zubeen Garg",album:"Jaanmoni 2008",dur:280,pal:5,style:5,bpm:100,energy:.6,region:"in",tags:["folk","groove","warm"],url:"https://files.catbox.moe/xgmsd3.m4a"},
+ /* synth previews */
+ {id:"d1",title:"Blinding Lights",artist:"The Weeknd",album:"After Hours",kind:"demo",dur:201,pal:0,style:2,bpm:114,energy:.9,region:"ca",tags:["drive","night","energy"]},
+ {id:"d3",title:"Nightcall",artist:"Kavinsky",album:"OutRun",kind:"demo",dur:258,pal:2,style:0,bpm:96,energy:.6,region:"fr",tags:["drive","night"]},
+ {id:"d4",title:"Sunset Lover",artist:"Petit Biscuit",album:"Petit Biscuit",kind:"demo",dur:236,pal:4,style:1,bpm:91,energy:.4,region:"fr",tags:["chill","warm","calm"]},
+ {id:"d5",title:"Ocean Drive",artist:"Duke Dumont",album:"Blase Boys Club",kind:"demo",dur:207,pal:1,style:3,bpm:115,energy:.7,region:"uk",tags:["drive","chill","night"]},
+ {id:"d6",title:"Innerbloom",artist:"RÜFÜS DU SOL",album:"Bloom",kind:"demo",dur:238,pal:8,style:4,bpm:110,energy:.55,region:"au",tags:["focus","emotional"]},
+ {id:"d7",title:"Strobe",artist:"deadmau5",album:"For Lack of a Better Name",kind:"demo",dur:254,pal:5,style:4,bpm:128,energy:.65,region:"ca",tags:["focus","night"]},
+ {id:"d8",title:"Redbone",artist:"Childish Gambino",album:"Awaken, My Love!",kind:"demo",dur:227,pal:7,style:1,bpm:82,energy:.45,region:"us",tags:["chill","groove","warm"]},
+ {id:"d9",title:"Weightless",artist:"Marconi Union",album:"Ambient Transmissions",kind:"demo",dur:245,pal:9,style:3,bpm:60,energy:.15,region:"uk",tags:["calm","focus"]},
+ {id:"d10",title:"Electric Feel",artist:"MGMT",album:"Oracular Spectacular",kind:"demo",dur:229,pal:3,style:5,bpm:103,energy:.85,region:"us",tags:["energy","groove","fun"]},
+ /* web vault */
+ {id:"w1",title:"Vobla Fish",artist:"Faris",album:"Deep-X",box:"web",dur:486,pal:8,style:4,bpm:124,energy:.7,region:"ru",tags:["night"],url:"https://archive.org/download/deepx301/deepx301-01_-_Faris_-_Vobla_Fish.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA · Deep-X"},
+ {id:"w2",title:"Autumn Drop",artist:"Faris",album:"Deep-X",box:"web",dur:320,pal:1,style:3,bpm:122,energy:.6,region:"ru",tags:["chill"],url:"https://archive.org/download/deepx301/deepx301-02_-_Faris_-_Autumn_Drop.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA · Deep-X"},
+ {id:"w3",title:"Lose Control",artist:"Faris",album:"Deep-X",box:"web",dur:318,pal:2,style:0,bpm:126,energy:.8,region:"ru",tags:["energy"],url:"https://archive.org/download/deepx301/deepx301-03_-_Faris_-_Lose_Control.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA · Deep-X"},
+ {id:"w4",title:"Mother's Journey",artist:"Faris",album:"Deep-X",box:"web",dur:390,pal:6,style:5,bpm:120,energy:.6,region:"ru",tags:["focus"],url:"https://archive.org/download/deepx301/deepx301-04_-_Faris_-_Mothers_Journey.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA · Deep-X"},
+ {id:"w5",title:"returning from the ocean",artist:"Kuzb",album:"digitalbiotope",box:"web",dur:1107,pal:9,style:3,bpm:90,energy:.4,region:"fr",tags:["calm"],url:"https://archive.org/download/db049_Kuzb_returning_from_the_ocean/db049_Kuzb_returning_from_the_ocean_vbr.mp3",cover:"https://archive.org/services/img/db049_Kuzb_returning_from_the_ocean",credit:"CC BY-NC-SA · Kuzb"},
+ {id:"c1",title:"Carefree",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:180,pal:4,style:1,bpm:100,energy:.5,region:"us",tags:["chill","warm"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",credit:"CC-BY"},
+ {id:"c2",title:"Cipher",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:200,pal:6,style:5,bpm:120,energy:.7,region:"us",tags:["night","drive"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher.mp3",credit:"CC-BY"},
+ {id:"c3",title:"Electrodoodle",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:160,pal:3,style:5,bpm:128,energy:.85,region:"us",tags:["energy","fun"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Electrodoodle.mp3",credit:"CC-BY"},
+ {id:"c4",title:"Vibe Ace",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:190,pal:7,style:1,bpm:96,energy:.55,region:"us",tags:["chill","groove"],url:"https://incompetech.com/music/royalty-free/Vibe%20Ace.mp3",credit:"CC-BY"},
+ {id:"c5",title:"Sneaky Snitch",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:150,pal:9,style:3,bpm:110,energy:.5,region:"us",tags:["chill","fun"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",credit:"CC-BY"},
+ {id:"c6",title:"Monkeys Spinning Monkeys",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:140,pal:4,style:5,bpm:120,energy:.7,region:"us",tags:["fun","energy"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",credit:"CC-BY"},
+ {id:"c7",title:"Wallpaper",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:210,pal:1,style:3,bpm:90,energy:.4,region:"us",tags:["calm","focus"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3",credit:"CC-BY"},
+ {id:"c8",title:"Hitman",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:180,pal:2,style:2,bpm:128,energy:.85,region:"us",tags:["night","drive"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/HITMAN.mp3",credit:"CC-BY"}
+ /* ★ paste new tile here ★ */
 ];
 </script>
-
-<!-- Lyrics database (optional) then the app engine -->
 <script src="lyrics.js"></script>
 <script src="app.js"></script>
 </body>
