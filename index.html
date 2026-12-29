@@ -121,9 +121,6 @@ body.is-playing .lrow.live .roweq i{animation-play-state:running}
 .wtile{scroll-snap-align:start;height:76px;display:flex;align-items:center;gap:11px;padding:0 10px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
 .wtile img{width:56px;height:56px;border-radius:11px;object-fit:cover;flex:none}.wtile .meta{flex:1;min-width:0}.wtile .t{font-size:13px;font-weight:700}.wtile .a{font-size:11px;color:var(--muted);margin-top:2px}
 .wtile .pb{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;color:#141326;display:grid;place-items:center}.wtile .pb svg{width:16px;height:16px}
-.spotifybox{border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:var(--surface)}
-.spotifybox iframe{display:block;width:100%;height:152px;border:0}
-.spotifybox .sfoot{display:flex;align-items:center;gap:10px;padding:10px 12px}.spotifybox .sfoot .note{flex:1;margin:0}
 .dlrow{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:15px;background:var(--surface);border:1px solid var(--line);margin-bottom:9px}
 .dlrow img{width:46px;height:46px;border-radius:10px;object-fit:cover}.dlrow .meta{flex:1;min-width:0}.dlrow .t{font-size:13.5px;font-weight:700}.dlrow .a{font-size:11.5px;color:var(--muted);margin-top:2px}
 .dlbtn{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet))}.dlbtn svg{width:19px;height:19px}.dlbtn.busy svg{animation:spin 1s linear infinite}.dlbtn.done{background:linear-gradient(135deg,#059669,var(--ok))}
@@ -253,18 +250,12 @@ textarea.txt{min-height:110px;resize:vertical;line-height:1.5}
       <div class="chiprow" id="homeChips"></div>
       <div class="sechead"><span class="sect">Tonight’s rotation</span><span class="secmeta" id="homeCount"></span></div>
       <div class="songgrid" id="songGrid"></div>
-      <div class="sechead"><span class="sect">Music from the Web</span><span class="secmeta" id="webCount">checking…</span></div>
+      <div class="sechead"><span class="sect">Frequent Demo Music</span><span class="secmeta" id="webCount">loading…</span></div>
       <div class="webvault"><div class="wscroll" id="webScroll"></div></div>
-      <div class="sechead"><span class="sect">Albums after dark</span><span class="secmeta">Tap to open</span></div>
+      <div class="sechead"><span class="sect">Albums</span><span class="secmeta">Curated for you</span></div>
       <div class="hscroll" id="homeAlbums"></div>
-      <div class="sechead"><span class="sect">Today’s Top Hits</span><span class="secmeta" id="tthCount">importing…</span></div>
+      <div class="sechead"><span class="sect">Today’s Top Hits</span><span class="secmeta" id="tthCount">loading…</span></div>
       <div class="songgrid" id="tthGrid"></div>
-      <!-- embedded sites stay LAST -->
-      <div class="sechead"><span class="sect">Spotify’s TTH</span><span class="secmeta">Today’s Top Hits</span></div>
-      <div class="spotifybox">
-        <iframe title="Spotify Today's Top Hits" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <div class="sfoot"><p class="note">Spotify’s embed previews ~30s. Tiles above play previews; open Spotify for full tracks.</p><button class="btn emb" data-action="open-spotify">Full in Spotify</button></div>
-      </div>
     </section>
     <section class="page" id="page-library">
       <h1 class="ptitle">Library</h1>
@@ -328,7 +319,7 @@ textarea.txt{min-height:110px;resize:vertical;line-height:1.5}
 <input type="file" id="vibeImage" accept="image/*" class="hidden">
 <script>
 "use strict";
-/* ===== MUSIC CATALOG — add your tiles here ===== */
+/* ===== YOUR MUSIC (direct links) — accurate official covers ===== */
 const CATALOG=[
  {id:"d2",title:"Midnight City",artist:"M83",album:"Hurry Up, We're Dreaming",dur:244,pal:6,style:2,bpm:105,energy:.8,region:"fr",tags:["night","neon","drive"],url:"https://files.catbox.moe/torw30.m4a"},
  {id:"s1",title:"Don't Chart",artist:"Cardi B",album:"GTA VI: The Album",dur:120,pal:0,style:2,bpm:140,energy:.95,region:"us",tags:["energy","night","drive"],url:"https://files.catbox.moe/kr3lc5.m4a"},
@@ -339,35 +330,51 @@ const CATALOG=[
  {id:"s6",title:"Burn This Shit Down",artist:"Travis Scott",album:"GTA VI: The Album",dur:200,pal:6,style:2,bpm:140,energy:.95,region:"us",tags:["energy","night","drive"],url:"https://files.catbox.moe/pd8y01.m4a"},
  {id:"s7",title:"Macacoa 2000",artist:"Rauw Alejandro",album:"GTA VI: The Album",dur:173,pal:4,style:1,bpm:96,energy:.7,region:"pr",tags:["warm","groove","chill"],url:"https://files.catbox.moe/k0w7wa.m4a"},
  {id:"s8",title:"That's It",artist:"Yung Lean, Future, Metro Boomin",album:"GTA VI: The Album",dur:180,pal:8,style:5,bpm:132,energy:.85,region:"se",tags:["night","drive"],url:"https://files.catbox.moe/t6nmdf.m4a"},
- {id:"s9",title:"Vailiyan De Sardar",artist:"Jasmine Sandlas & Shashwat Sachdev",album:"Avengers: Doomsday",dur:200,pal:9,style:2,bpm:100,energy:.9,region:"in",tags:["energy","groove"],url:"https://files.catbox.moe/6m5fxo.m4a"},
- {id:"s10",title:"Nazr-E-Karam",artist:"Aditya Rikhari, Shreya Ghoshal",album:"Between Distances",dur:237,pal:1,style:4,bpm:88,energy:.4,region:"in",tags:["chill","warm","soft","emotional"],url:"https://files.catbox.moe/ijuqor.m4a"},
+ {id:"s9",title:"Vailiyan De Sardar",artist:"Jasmine Sandlas & Shashwat Sachdev",album:"Avengers: Doomsday",dur:200,pal:9,style:2,bpm:100,energy:.9,region:"in",tags:["energy","groove"],url:"https://files.catbox.moe/6m5fxo.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/72/03/d1/7203d10d-8688-fa29-2b5b-7eab7b028f47/26UM1IM47481.rgb.jpg/600x600bb.jpg"},
+ {id:"s10",title:"Nazr-E-Karam",artist:"Aditya Rikhari, Shreya Ghoshal",album:"Between Distances",dur:237,pal:1,style:4,bpm:88,energy:.4,region:"in",tags:["chill","warm","soft","emotional"],url:"https://files.catbox.moe/ijuqor.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/89/39/6a/89396a82-4230-3b5a-8202-d6d474e1e8fe/8903431226358_cover.jpg/600x600bb.jpg"},
  {id:"s11",title:"Dilruba Dilnasheen",artist:"Rito Riba & Siddhant Kaushal",album:"Dilfek",dur:210,pal:4,style:1,bpm:92,energy:.45,region:"in",tags:["chill","warm","soft"],url:"https://files.catbox.moe/fo34ws.m4a"},
  {id:"s12",title:"Mangal Rang",artist:"A.R. Rahman, Arijit Singh",album:"Ramayana",dur:240,pal:0,style:4,bpm:80,energy:.5,region:"in",tags:["emotional","warm"],url:"https://files.catbox.moe/ym3knb.m4a"},
  {id:"s13",title:"Arz Kiya Hai",artist:"Anuv Jain",album:"Coke Studio Bharat",dur:294,pal:8,style:3,bpm:84,energy:.4,region:"in",tags:["chill","soft","emotional"],url:"https://files.catbox.moe/cx6ww5.m4a"},
  {id:"s14",title:"Swami Pardesh",artist:"Suraj Tratak, Uday Singh Rawat",album:"Bheji Bhula",dur:220,pal:3,style:5,bpm:98,energy:.7,region:"in",tags:["groove","energy"],url:"https://files.catbox.moe/vwcusc.m4a"},
- {id:"s15",title:"Main Nikla Gaddi Leke",artist:"Udit Narayan",album:"Gadar 2",dur:240,pal:6,style:2,bpm:105,energy:.85,region:"in",tags:["energy","drive","fun"],url:"https://files.catbox.moe/29n27t.m4a"},
+ {id:"s15",title:"Main Nikla Gaddi Leke",artist:"Udit Narayan",album:"Gadar 2",dur:230,pal:6,style:2,bpm:105,energy:.85,region:"in",tags:["energy","drive","fun"],url:"https://files.catbox.moe/29n27t.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/ec/6c/0a/ec6c0afa-2d31-015f-d143-2a033e0dfdc5/840214492716.png/600x600bb.jpg"},
  {id:"s16",title:"Montagem Zora",artist:"WUYS & KIT",album:"Montagem Zora",dur:150,pal:2,style:0,bpm:130,energy:.95,region:"br",tags:["energy","night","phonk"],url:"https://files.catbox.moe/707h8l.m4a"},
- {id:"s17",title:"Gehra Hua",artist:"Shashwat Sachdev, Arijit Singh",album:"Dhurandhar",dur:250,pal:0,style:1,bpm:90,energy:.5,region:"in",tags:["emotional","warm","romantic"],url:"https://files.catbox.moe/ak3mdj.m4a"},
- {id:"s18",title:"Pal Pal",artist:"Afusic, Talwiinder",album:"Pal Pal",dur:200,pal:7,style:1,bpm:95,energy:.5,region:"in",tags:["chill","romantic","soft","warm"],url:"https://files.catbox.moe/m8gcr4.m4a"},
- {id:"s19",title:"Hum Pyar Karne Wale",artist:"Anuradha Paudwal, Udit Narayan",album:"Dil",dur:300,pal:4,style:1,bpm:90,energy:.5,region:"in",tags:["romantic","warm","emotional"],url:"https://files.catbox.moe/8b2njl.m4a"},
- {id:"s20",title:"Kalyani",artist:"Towa Das Chakraborty",album:"Kalyani",dur:240,pal:8,style:3,bpm:95,energy:.5,region:"in",tags:["emotional","folk","warm"],url:"https://files.catbox.moe/9xu4bw.m4a"},
- {id:"s21",title:"Zubeen Garg Tribute Mashup",artist:"Zubeen Garg",album:"Tribute",dur:300,pal:9,style:3,bpm:100,energy:.6,region:"in",tags:["emotional","folk","tribute"],url:"https://files.catbox.moe/psnequ.m4a"},
- {id:"s22",title:"Kore Pora Aahi",artist:"Neel Akash, Rahul Gautam Sharma",album:"Roi Roi Binale",dur:240,pal:3,style:3,bpm:90,energy:.5,region:"in",tags:["emotional","folk","soft"],url:"https://files.catbox.moe/5u1rrd.m4a"},
- {id:"s23",title:"Janmoni 2008",artist:"Zubeen Garg",album:"Jaanmoni 2008",dur:280,pal:5,style:5,bpm:100,energy:.6,region:"in",tags:["folk","groove","warm"],url:"https://files.catbox.moe/xgmsd3.m4a"},
- {id:"d1",title:"Blinding Lights",artist:"The Weeknd",album:"After Hours",kind:"demo",dur:201,pal:0,style:2,bpm:114,energy:.9,region:"ca",tags:["drive","night","energy"]},
- {id:"d3",title:"Nightcall",artist:"Kavinsky",album:"OutRun",kind:"demo",dur:258,pal:2,style:0,bpm:96,energy:.6,region:"fr",tags:["drive","night"]},
- {id:"d4",title:"Sunset Lover",artist:"Petit Biscuit",album:"Petit Biscuit",kind:"demo",dur:236,pal:4,style:1,bpm:91,energy:.4,region:"fr",tags:["chill","warm","calm"]},
- {id:"d5",title:"Ocean Drive",artist:"Duke Dumont",album:"Blase Boys Club",kind:"demo",dur:207,pal:1,style:3,bpm:115,energy:.7,region:"uk",tags:["drive","chill","night"]},
- {id:"d6",title:"Innerbloom",artist:"RÜFÜS DU SOL",album:"Bloom",kind:"demo",dur:238,pal:8,style:4,bpm:110,energy:.55,region:"au",tags:["focus","emotional"]},
- {id:"d7",title:"Strobe",artist:"deadmau5",album:"For Lack of a Better Name",kind:"demo",dur:254,pal:5,style:4,bpm:128,energy:.65,region:"ca",tags:["focus","night"]},
- {id:"d8",title:"Redbone",artist:"Childish Gambino",album:"Awaken, My Love!",kind:"demo",dur:227,pal:7,style:1,bpm:82,energy:.45,region:"us",tags:["chill","groove","warm"]},
- {id:"d9",title:"Weightless",artist:"Marconi Union",album:"Ambient Transmissions",kind:"demo",dur:245,pal:9,style:3,bpm:60,energy:.15,region:"uk",tags:["calm","focus"]},
- {id:"d10",title:"Electric Feel",artist:"MGMT",album:"Oracular Spectacular",kind:"demo",dur:229,pal:3,style:5,bpm:103,energy:.85,region:"us",tags:["energy","groove","fun"]},
- {id:"w1",title:"Vobla Fish",artist:"Faris",album:"Deep-X",box:"web",dur:486,pal:8,style:4,bpm:124,energy:.7,region:"ru",tags:["night"],url:"https://archive.org/download/deepx301/deepx301-01_-_Faris_-_Vobla_Fish.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA · Deep-X"},
- {id:"w2",title:"Autumn Drop",artist:"Faris",album:"Deep-X",box:"web",dur:320,pal:1,style:3,bpm:122,energy:.6,region:"ru",tags:["chill"],url:"https://archive.org/download/deepx301/deepx301-02_-_Faris_-_Autumn_Drop.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA · Deep-X"},
- {id:"w3",title:"Lose Control",artist:"Faris",album:"Deep-X",box:"web",dur:318,pal:2,style:0,bpm:126,energy:.8,region:"ru",tags:["energy"],url:"https://archive.org/download/deepx301/deepx301-03_-_Faris_-_Lose_Control.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA · Deep-X"},
- {id:"w4",title:"Mother's Journey",artist:"Faris",album:"Deep-X",box:"web",dur:390,pal:6,style:5,bpm:120,energy:.6,region:"ru",tags:["focus"],url:"https://archive.org/download/deepx301/deepx301-04_-_Faris_-_Mothers_Journey.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA · Deep-X"},
- {id:"w5",title:"returning from the ocean",artist:"Kuzb",album:"digitalbiotope",box:"web",dur:1107,pal:9,style:3,bpm:90,energy:.4,region:"fr",tags:["calm"],url:"https://archive.org/download/db049_Kuzb_returning_from_the_ocean/db049_Kuzb_returning_from_the_ocean_vbr.mp3",cover:"https://archive.org/services/img/db049_Kuzb_returning_from_the_ocean",credit:"CC BY-NC-SA · Kuzb"},
+ {id:"s17",title:"Gehra Hua",artist:"Shashwat Sachdev, Arijit Singh",album:"Dhurandhar",dur:362,pal:0,style:1,bpm:90,energy:.5,region:"in",tags:["emotional","warm","romantic"],url:"https://files.catbox.moe/ak3mdj.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/b6/95/74b69546-42ce-b146-de43-2e66807234ec/199806576946.jpg/600x600bb.jpg"},
+ {id:"s18",title:"Pal Pal",artist:"Afusic, Talwiinder",album:"Pal Pal",dur:200,pal:7,style:1,bpm:95,energy:.5,region:"in",tags:["chill","romantic","soft","warm"],url:"https://files.catbox.moe/m8gcr4.m4a",coverQuery:"Pal Pal with Talwiinder Afusic"},
+ {id:"s19",title:"Hum Pyar Karne Wale",artist:"Anuradha Paudwal, Udit Narayan",album:"Dil",dur:415,pal:4,style:1,bpm:90,energy:.5,region:"in",tags:["romantic","warm","emotional"],url:"https://files.catbox.moe/8b2njl.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/b3/1e/a4/b31ea49e-7a64-8eea-8b50-91382df7a602/8902894610230_cover.jpg/600x600bb.jpg"},
+ {id:"s20",title:"Kalyani",artist:"Towa Das Chakraborty",album:"Kalyani",dur:321,pal:8,style:3,bpm:95,energy:.5,region:"in",tags:["emotional","folk","warm"],url:"https://files.catbox.moe/9xu4bw.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9f/c0/96/9fc096ee-43af-deec-c2ad-4a75cc2a23be/8909561192945.jpg/600x600bb.jpg"},
+ {id:"s21",title:"Zubeen Garg Tribute Mashup",artist:"Zubeen Garg",album:"Tribute",dur:300,pal:9,style:3,bpm:100,energy:.6,region:"in",tags:["emotional","folk","tribute"],url:"https://files.catbox.moe/psnequ.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/80/c8/0e/80c80e9c-1059-ddbb-0a43-2c5cf9251db0/cover.jpg/600x600bb.jpg"},
+ {id:"s22",title:"Kore Pora Aahi",artist:"Neel Akash, Rahul Gautam Sharma",album:"Roi Roi Binale",dur:289,pal:3,style:3,bpm:90,energy:.5,region:"in",tags:["emotional","folk","soft"],url:"https://files.catbox.moe/5u1rrd.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/25/9f/7f/259f7f0d-4522-4b50-8639-d640b6265688/cover.jpg/600x600bb.jpg"},
+ {id:"s23",title:"Janmoni 2008",artist:"Zubeen Garg",album:"Jaanmoni 2008",dur:280,pal:5,style:5,bpm:100,energy:.6,region:"in",tags:["folk","groove","warm"],url:"https://files.catbox.moe/xgmsd3.m4a",cover:"https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/80/c8/0e/80c80e9c-1059-ddbb-0a43-2c5cf9251db0/cover.jpg/600x600bb.jpg"}
+];
+/* ===== Album extra tracks (full via YouTube) ===== */
+const EXTRA=[
+ {id:"a1",title:"Kesariya",artist:"Arijit Singh",album:"Brahmastra",tags:["romantic","warm"]},
+ {id:"a2",title:"Tum Hi Ho",artist:"Arijit Singh",album:"Aashiqui 2",tags:["romantic","emotional"]},
+ {id:"a3",title:"Channa Mereya",artist:"Arijit Singh",album:"Ae Dil Hai Mushkil",tags:["emotional","romantic"]},
+ {id:"a4",title:"Mayabini",artist:"Zubeen Garg",album:"Mayabini",tags:["folk","emotional"]},
+ {id:"a5",title:"Anamika",artist:"Zubeen Garg",album:"Anamika",tags:["folk","romantic"]},
+ {id:"a6",title:"Softly",artist:"Karan Aujla",album:"Making Memories",tags:["energy","groove"]},
+ {id:"a7",title:"Tauba Tauba",artist:"Karan Aujla",album:"Tauba Tauba",tags:["energy","fun"]},
+ {id:"a8",title:"Winning Speech",artist:"Karan Aujla",album:"Winning Speech",tags:["energy","groove"]},
+ {id:"a9",title:"Teri Ore",artist:"Shreya Ghoshal, Rahat Fateh Ali Khan",album:"Singh Is Kinng",tags:["romantic","warm"]},
+ {id:"a10",title:"Param Sundari",artist:"Shreya Ghoshal",album:"Mimi",tags:["energy","fun"]},
+ {id:"a11",title:"Ghar More Pardesiya",artist:"Shreya Ghoshal",album:"Kalank",tags:["emotional","romantic"]},
+ {id:"a12",title:"Take On Me",artist:"a-ha",album:"Hunting High and Low",tags:["80s","energy"]},
+ {id:"a13",title:"Billie Jean",artist:"Michael Jackson",album:"Thriller",tags:["80s","groove"]},
+ {id:"a14",title:"Africa",artist:"Toto",album:"Toto IV",tags:["80s","warm"]},
+ {id:"a15",title:"Sweet Child O' Mine",artist:"Guns N' Roses",album:"Appetite for Destruction",tags:["80s","energy"]},
+ {id:"a16",title:"Levitating",artist:"Dua Lipa",album:"Future Nostalgia",tags:["2020s","energy"]},
+ {id:"a17",title:"Stay",artist:"The Kid LAROI, Justin Bieber",album:"F*ck Love",tags:["2020s","emotional"]},
+ {id:"a18",title:"As It Was",artist:"Harry Styles",album:"Harry's House",tags:["2020s","warm"]},
+ {id:"a19",title:"Blinding Lights",artist:"The Weeknd",album:"After Hours",tags:["2020s","night","drive"]},
+ {id:"a20",title:"Faasle",artist:"Aditya Rikhari",album:"Faasle",tags:["chill","emotional"]},
+ {id:"a21",title:"Sajni",artist:"Aditya Rikhari",album:"Sajni",tags:["romantic","soft"]},
+ {id:"a22",title:"Husn",artist:"Anuv Jain",album:"Husn",tags:["romantic","emotional"]},
+ {id:"a23",title:"Baarishein",artist:"Anuv Jain",album:"Baarishein",tags:["chill","romantic"]}
+].map((t,i)=>({...t,kind:"yt",dur:220,pal:(i+2)%10,style:i%6,bpm:100,energy:.6,region:"xx",box:"main"}));
+/* ===== Frequent Demo Music (no lyrics): The Demo + CC + NCS/YouTube free ===== */
+const FDM=[
+ {id:"demo1",title:"The Demo",artist:"Intense",album:"Frequent Demo",kind:"demo",box:"web",dur:120,pal:0,style:4,bpm:100,energy:.6,region:"xx",tags:["demo"]},
  {id:"c1",title:"Carefree",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:180,pal:4,style:1,bpm:100,energy:.5,region:"us",tags:["chill","warm"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",credit:"CC-BY"},
  {id:"c2",title:"Cipher",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:200,pal:6,style:5,bpm:120,energy:.7,region:"us",tags:["night","drive"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher.mp3",credit:"CC-BY"},
  {id:"c3",title:"Electrodoodle",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:160,pal:3,style:5,bpm:128,energy:.85,region:"us",tags:["energy","fun"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Electrodoodle.mp3",credit:"CC-BY"},
@@ -375,10 +382,20 @@ const CATALOG=[
  {id:"c5",title:"Sneaky Snitch",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:150,pal:9,style:3,bpm:110,energy:.5,region:"us",tags:["chill","fun"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",credit:"CC-BY"},
  {id:"c6",title:"Monkeys Spinning Monkeys",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:140,pal:4,style:5,bpm:120,energy:.7,region:"us",tags:["fun","energy"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",credit:"CC-BY"},
  {id:"c7",title:"Wallpaper",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:210,pal:1,style:3,bpm:90,energy:.4,region:"us",tags:["calm","focus"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/Wallpaper.mp3",credit:"CC-BY"},
- {id:"c8",title:"Hitman",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:180,pal:2,style:2,bpm:128,energy:.85,region:"us",tags:["night","drive"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/HITMAN.mp3",credit:"CC-BY"}
- /* ★ paste new tile here ★ */
+ {id:"c8",title:"Hitman",artist:"Kevin MacLeod",album:"CC-BY",box:"web",dur:180,pal:2,style:2,bpm:128,energy:.85,region:"us",tags:["night","drive"],url:"https://incompetech.com/music/royalty-free/mp3-royaltyfree/HITMAN.mp3",credit:"CC-BY"},
+ {id:"w1",title:"Vobla Fish",artist:"Faris",album:"Deep-X",box:"web",dur:486,pal:8,style:4,bpm:124,energy:.7,region:"ru",tags:["night"],url:"https://archive.org/download/deepx301/deepx301-01_-_Faris_-_Vobla_Fish.mp3",cover:"https://archive.org/download/deepx301/deepx301.jpg",credit:"CC BY-NC-SA"},
+ {id:"w5",title:"returning from the ocean",artist:"Kuzb",album:"digitalbiotope",box:"web",dur:1107,pal:9,style:3,bpm:90,energy:.4,region:"fr",tags:["calm"],url:"https://archive.org/download/db049_Kuzb_returning_from_the_ocean/db049_Kuzb_returning_from_the_ocean_vbr.mp3",cover:"https://archive.org/services/img/db049_Kuzb_returning_from_the_ocean",credit:"CC BY-NC-SA"},
+ {id:"ncs1",title:"On & On",artist:"Cartoon, Daniel Levi",album:"NCS",kind:"yt",box:"web",dur:208,pal:3,style:5,bpm:128,energy:.8,region:"ee",tags:["ncs","energy"],ytQuery:"Cartoon On & On feat Daniel Levi NCS Release"},
+ {id:"ncs2",title:"Sky High",artist:"Elektronomia",album:"NCS",kind:"yt",box:"web",dur:234,pal:1,style:4,bpm:128,energy:.85,region:"fi",tags:["ncs","energy"],ytQuery:"Elektronomia Sky High NCS Release"},
+ {id:"ncs3",title:"Invincible",artist:"DEAF KEV",album:"NCS",kind:"yt",box:"web",dur:273,pal:2,style:0,bpm:128,energy:.85,region:"de",tags:["ncs","energy"],ytQuery:"DEAF KEV Invincible NCS Release"},
+ {id:"ncs4",title:"My Heart",artist:"Different Heaven, EH!DE",album:"NCS",kind:"yt",box:"web",dur:280,pal:8,style:4,bpm:128,energy:.85,region:"uk",tags:["ncs","energy"],url:"https://youtu.be/jK2aIUmmdP4"},
+ {id:"ncs5",title:"Spectre",artist:"Alan Walker",album:"NCS",kind:"yt",box:"web",dur:230,pal:6,style:2,bpm:128,energy:.8,region:"no",tags:["ncs","energy"],ytQuery:"Alan Walker Spectre NCS Release"},
+ {id:"ncs6",title:"Unity",artist:"TheFatRat",album:"Unity",kind:"yt",box:"web",dur:249,pal:5,style:4,bpm:110,energy:.7,region:"de",tags:["ncs","energy"],ytQuery:"TheFatRat Unity official audio"},
+ {id:"ncs7",title:"Cradles",artist:"Sub Urban",album:"NCS",kind:"yt",box:"web",dur:210,pal:7,style:0,bpm:90,energy:.6,region:"us",tags:["ncs","night"],ytQuery:"Sub Urban Cradles official audio"},
+ {id:"ncs8",title:"Heroes Tonight",artist:"Janji, Johnning",album:"NCS",kind:"yt",box:"web",dur:210,pal:4,style:5,bpm:128,energy:.8,region:"fi",tags:["ncs","energy"],ytQuery:"Janji Heroes Tonight Johnning NCS Release"},
+ {id:"ncs9",title:"Symbolism",artist:"Electro-Light",album:"NCS",kind:"yt",box:"web",dur:240,pal:9,style:3,bpm:128,energy:.8,region:"uk",tags:["ncs","energy"],ytQuery:"Electro-Light Symbolism NCS Release"}
 ];
-/* Today's Top Hits — imported from Spotify TTH; preview audio + art resolved via Apple CDN */
+/* ===== Today's Top Hits (full via YouTube) ===== */
 const TTH=[
  ["BbY WOW","KAROL G, Judeline, rusowsky",225],["Stop The Wedding!","Ashe",198],["Housewife","Tate McRae",208],
  ["Nicole Kidman","ADÉLA",181],["VOGUE","Don Toliver, Tame Impala, FKA twigs",187],["the cure","Olivia Rodrigo",297],
@@ -395,16 +412,35 @@ const TTH=[
  ["Music All Over Her Body","Finn Askew",153],["Animal","KATSEYE",158],["expectations","Olivia Rodrigo, Chappell Roan",223],
  ["Janice STFU","Drake",237],["You're Under Arrest","ILLIT",181],["Suzuki","Fuerza Regida",111],
  ["Stateside","PinkPantheress, Zara Larsson",184],["Boston","STELLA LEFTY",170],["bloodstream","Alyssa Grace",177],["IMPULSIVE","Thekidszn",156]
-].map((r,i)=>({id:"tth"+(i+1),title:r[0],artist:r[1],album:"Today's Top Hits",dur:r[2],kind:"preview",pal:i%10,style:i%6,bpm:100,energy:.6,region:"xx",tags:["top50","chart"]}));
-const LYRICS_DB={tracks:{
- d1:{fetch:{artist:"The Weeknd",title:"Blinding Lights"}},d2:{fetch:{artist:"M83",title:"Midnight City"}},d3:{fetch:{artist:"Kavinsky",title:"Nightcall"}},d4:{instrumental:true},d5:{fetch:{artist:"Duke Dumont",title:"Ocean Drive"}},d6:{fetch:{artist:"RÜFÜS DU SOL",title:"Innerbloom"}},d7:{instrumental:true},d8:{fetch:{artist:"Childish Gambino",title:"Redbone"}},d9:{instrumental:true},d10:{fetch:{artist:"MGMT",title:"Electric Feel"}},
- s1:{fetch:{artist:"Cardi B",title:"Don't Chart"}},s2:{fetch:{artist:"Dua Lipa",title:"Go Easy"}},s3:{fetch:{artist:"JENNIE",title:"Power Trip"}},s4:{fetch:{artist:"Justice",title:"Flower In A Hurricane"}},s5:{fetch:{artist:"Tove Lo",title:"Blood In Your Eyes"}},s6:{fetch:{artist:"Travis Scott",title:"Burn This Shit Down"}},s7:{fetch:{artist:"Rauw Alejandro",title:"Macacoa 2000"}},s8:{fetch:{artist:"Yung Lean",title:"That's It"}},s9:{fetch:{artist:"Jasmine Sandlas",title:"Vailiyan De Sardar"}},s10:{fetch:{artist:"Aditya Rikhari",title:"Nazr-E-Karam"}},s11:{fetch:{artist:"Rito Riba",title:"Dilruba Dilnasheen"}},s12:{fetch:{artist:"Arijit Singh",title:"Mangal Rang"}},s13:{fetch:{artist:"Anuv Jain",title:"Arz Kiya Hai"}},s14:{fetch:{artist:"Suraj Tratak",title:"Swami Pardesh"}},s15:{fetch:{artist:"Udit Narayan",title:"Main Nikla Gaddi Leke"}},s16:{instrumental:true},
- s17:{fetch:{artist:"Arijit Singh",title:"Gehra Hua"}},s18:{fetch:{artist:"Afusic",title:"Pal Pal"}},s19:{fetch:{artist:"Anuradha Paudwal",title:"Hum Pyar Karne Wale"}},s20:{fetch:{artist:"Towa Das Chakraborty",title:"Kalyani"}},s21:{fetch:{artist:"Zubeen Garg",title:"Janmoni"}},s22:{fetch:{artist:"Neel Akash",title:"Kore Pora Aahi"}},s23:{fetch:{artist:"Zubeen Garg",title:"Janmoni"}},
- w1:{instrumental:true},w2:{instrumental:true},w3:{instrumental:true},w4:{instrumental:true},w5:{instrumental:true},c1:{instrumental:true},c2:{instrumental:true},c3:{instrumental:true},c4:{instrumental:true},c5:{instrumental:true},c6:{instrumental:true},c7:{instrumental:true},c8:{instrumental:true}
-}};
+].map((r,i)=>({id:"tth"+(i+1),title:r[0],artist:r[1],album:"Today's Top Hits",dur:r[2],kind:"yt",pal:i%10,style:i%6,bpm:100,energy:.6,region:"xx",tags:["top50","chart"],box:"main"}));
+/* ===== Curated Albums ===== */
+const ALBUMS=[
+ {id:"al1",name:"Arijit Singh's Hits",ids:["s17","s12","a1","a2","a3"]},
+ {id:"al2",name:"Zubeen's Top Hits",ids:["s23","s22","s21","a4","a5"]},
+ {id:"al3",name:"Karan Aujla Hits",ids:["a6","a7","a8"]},
+ {id:"al4",name:"Shreya Ghoshal Hits",ids:["s10","a9","a10","a11"]},
+ {id:"al5",name:"1980s Caravan",ids:["a12","a13","a14","a15"]},
+ {id:"al6",name:"2020 Top Decades",ids:["a19","a16","a17","a18"]},
+ {id:"al7",name:"Today's Top Hits (From Spotify)",ids:TTH.map(t=>t.id)},
+ {id:"al8",name:"GTA VI (Original Score: Justice)",ids:["s4","s1","s2","s3","s5","s6","s7","s8"]},
+ {id:"al9",name:"Aditya Rikhari Hits",ids:["s10","a20","a21"]},
+ {id:"al10",name:"Anuv Jain Hits",ids:["s13","a22","a23"]},
+ {id:"al11",name:"Romantic Bollywood",ids:["s19","s18","s17","a1","a2"]},
+ {id:"al12",name:"Assamese & Bengali Roots",ids:["s23","s22","s20","s21","a4"]},
+ {id:"al13",name:"Night Drive Synth",ids:["d2","s16","ncs2","ncs3","a19"]},
+ {id:"al14",name:"Frequent Demo Essentials",ids:["demo1","c1","c2","ncs1","ncs4","ncs6"]}
+];
+const LYRICS_DB={tracks:{}};
+/* FDM + NCS have no lyrics */
+[...FDM].forEach(t=>LYRICS_DB.tracks[t.id]={instrumental:true});
+/* vocal tracks fetch lyrics */
+Object.assign(LYRICS_DB.tracks,{
+ d2:{fetch:{artist:"M83",title:"Midnight City"}},s1:{fetch:{artist:"Cardi B",title:"Don't Chart"}},s2:{fetch:{artist:"Dua Lipa",title:"Go Easy"}},s3:{fetch:{artist:"JENNIE",title:"Power Trip"}},s4:{fetch:{artist:"Justice",title:"Flower In A Hurricane"}},s5:{fetch:{artist:"Tove Lo",title:"Blood In Your Eyes"}},s6:{fetch:{artist:"Travis Scott",title:"Burn This Shit Down"}},s7:{fetch:{artist:"Rauw Alejandro",title:"Macacoa 2000"}},s8:{fetch:{artist:"Yung Lean",title:"That's It"}},s9:{fetch:{artist:"Jasmine Sandlas",title:"Vailiyan De Sardar"}},s10:{fetch:{artist:"Aditya Rikhari",title:"Nazr-E-Karam"}},s11:{fetch:{artist:"Rito Riba",title:"Dilruba Dilnasheen"}},s12:{fetch:{artist:"Arijit Singh",title:"Mangal Rang"}},s13:{fetch:{artist:"Anuv Jain",title:"Arz Kiya Hai"}},s14:{fetch:{artist:"Suraj Tratak",title:"Swami Pardesh"}},s15:{fetch:{artist:"Udit Narayan",title:"Main Nikla Gaddi Leke"}},s16:{instrumental:true},s17:{fetch:{artist:"Arijit Singh",title:"Gehra Hua"}},s18:{fetch:{artist:"Afusic",title:"Pal Pal"}},s19:{fetch:{artist:"Anuradha Paudwal",title:"Hum Pyar Karne Wale"}},s20:{fetch:{artist:"Towa Das Chakraborty",title:"Kalyani"}},s21:{fetch:{artist:"Zubeen Garg",title:"Janmoni"}},s22:{fetch:{artist:"Neel Akash",title:"Kore Pora Aahi"}},s23:{fetch:{artist:"Zubeen Garg",title:"Janmoni"}}
+});
 window.INTENSE_LYRICS=LYRICS_DB;
 /* ===== ENGINE ===== */
-const LOGO_URL='https://files.catbox.moe/k1lflu.jpg',GMAIL='kcnxofficial@gmail.com',IG_OFFICIAL='https://www.instagram.com/kcnxofficialindia?exln=MzF4XNbzg4eDJt',IG_DEV='https://www.instagram.com/bhargavprandihingia?utm_source=qr',DEV_IBB='https://ibb.co/tM06psjj',SPOTIFY_TTH='https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M';
+const LOGO_URL='https://files.catbox.moe/k1lflu.jpg',GMAIL='kcnxofficial@gmail.com',IG_OFFICIAL='https://www.instagram.com/kcnxofficialindia?exln=MzF4XNbzg4eDJt',IG_DEV='https://www.instagram.com/bhargavprandihingia?utm_source=qr',DEV_IBB='https://ibb.co/tM06psjj';
+const PIPED=['https://pipedapi.kavin.rocks','https://pipedapi.adminforge.de','https://api.piped.yt','https://pipedapi.leptons.xyz'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -435,17 +471,17 @@ return c.toDataURL('image/png')}
 function makeAvatar(l){const s=160,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,s,s);g.addColorStop(0,'#3b62ff');g.addColorStop(1,'#ff6a3d');x.fillStyle=g;x.beginPath();x.arc(s/2,s/2,s/2,0,7);x.fill();x.fillStyle='#fff';x.font='700 74px Inter';x.textAlign='center';x.textBaseline='middle';x.fillText(l,s/2,s/2+4);return c.toDataURL('image/png')}
 function makeLogo(sz){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,sz,sz);g.addColorStop(0,'#3b62ff');g.addColorStop(.55,'#7c3aed');g.addColorStop(1,'#ff6a3d');x.fillStyle=g;x.fillRect(0,0,sz,sz);x.fillStyle='#fff';x.beginPath();x.moveTo(sz*.4,sz*.3);x.lineTo(sz*.74,sz*.5);x.lineTo(sz*.4,sz*.7);x.closePath();x.fill();return c.toDataURL('image/png')}
 function buildTrack(e,i){const kind=e.kind||(e.url?'stream':'demo');const pal=Number.isFinite(e.pal)?e.pal:i%10;const style=Number.isFinite(e.style)?e.style:i%6;const seed=e.seed||hashSeed(String(e.id||i));const tags=Array.isArray(e.tags)?[...e.tags]:[];const box=e.box==='web'?'web':'main';if(box==='web'&&!tags.includes('web'))tags.push('web');
-return{id:String(e.id||('t'+i)),title:e.title||'Untitled',artist:e.artist||'Unknown',album:e.album||'Single',dur:e.dur||200,pal,style,seed,bpm:e.bpm||100,energy:e.energy??.6,region:e.region||'xx',tags,kind,box,url:e.url||'',cover:e.cover||makeCover(seed,pal,style),credit:e.credit||''}}
-let tracks=[...CATALOG.map(buildTrack),...TTH.map(buildTrack)];
-const byId=id=>tracks.find(t=>t.id===id);const isWeb=t=>t.box==='web';const isTTH=t=>t.kind==='preview';
-const LS='intense.v12';
-let state={theme:'dark',settings:{volume:80,muted:false,flow:true,grain:true,sleepMin:0,rate:1,smart:true,aiKey:''},favs:[],playlists:[{id:'pl1',name:'After Dark',ids:[],pal:2},{id:'pl2',name:'Deep Focus',ids:[],pal:8}],plays:{},lastPlayed:{},fileMeta:{},info:{},art:{},downloaded:[],lyricOverride:{},notifyCommunity:false,repeat:'off',history:[],session:null};
-try{const raw=localStorage.getItem(LS)||localStorage.getItem('intense.v11');if(raw){const p=JSON.parse(raw);state={...state,...p,settings:{...state.settings,...(p.settings||{})},art:p.art||{},lyricOverride:p.lyricOverride||{},history:p.history||[],session:p.session||null}}}catch(e){}
-(function(){const n=tracks.filter(t=>t.tags.includes('night')&&!isTTH(t)).slice(0,6).map(t=>t.id),f=tracks.filter(t=>(t.tags.includes('focus')||t.tags.includes('calm'))&&!isTTH(t)).slice(0,6).map(t=>t.id);
+return{id:String(e.id||('t'+i)),title:e.title||'Untitled',artist:e.artist||'Unknown',album:e.album||'Single',dur:e.dur||200,pal,style,seed,bpm:e.bpm||100,energy:e.energy??.6,region:e.region||'xx',tags,kind,box,url:e.url||'',cover:e.cover||makeCover(seed,pal,style),credit:e.credit||'',coverQuery:e.coverQuery||'',ytQuery:e.ytQuery||''}}
+let tracks=[...CATALOG.map(buildTrack),...EXTRA.map(buildTrack),...FDM.map(buildTrack),...TTH.map(buildTrack)];
+const byId=id=>tracks.find(t=>t.id===id);const isWeb=t=>t.box==='web';const isTTH=t=>t.id.startsWith('tth');
+const LS='intense.v13';
+let state={theme:'dark',settings:{volume:80,muted:false,flow:true,grain:true,sleepMin:0,rate:1,smart:true,aiKey:''},favs:[],playlists:[{id:'pl1',name:'After Dark',ids:[],pal:2},{id:'pl2',name:'Deep Focus',ids:[],pal:8}],plays:{},lastPlayed:{},fileMeta:{},info:{},art:{},yt:{},downloaded:[],lyricOverride:{},notifyCommunity:false,repeat:'off',history:[],session:null};
+try{const raw=localStorage.getItem(LS)||localStorage.getItem('intense.v12');if(raw){const p=JSON.parse(raw);state={...state,...p,settings:{...state.settings,...(p.settings||{})},art:p.art||{},yt:p.yt||{},lyricOverride:p.lyricOverride||{},history:p.history||[],session:p.session||null}}}catch(e){}
+(function(){const n=tracks.filter(t=>t.tags.includes('night')&&!isTTH(t)&&!isWeb(t)).slice(0,6).map(t=>t.id),f=tracks.filter(t=>(t.tags.includes('focus')||t.tags.includes('calm'))&&!isTTH(t)&&!isWeb(t)).slice(0,6).map(t=>t.id);
 const p1=state.playlists.find(p=>p.id==='pl1'),p2=state.playlists.find(p=>p.id==='pl2');if(p1&&!p1.ids.length)p1.ids=n;if(p2&&!p2.ids.length)p2.ids=f;
 state.playlists.forEach(p=>p.ids=p.ids.filter(byId));state.favs=state.favs.filter(byId);if(!state.favs.length)state.favs=tracks.slice(0,2).map(t=>t.id)})();
 const save=debounce(()=>{try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}},200);
-tracks.forEach(t=>{if(state.art[t.id])t.cover=state.art[t.id]});
+tracks.forEach(t=>{if(state.art[t.id])t.cover=state.art[t.id];if(state.yt[t.id]&&!t.url)t.url='https://youtu.be/'+state.yt[t.id]});
 const favSet=new Set(state.favs);const isFav=id=>favSet.has(id);const inAnyPl=id=>state.playlists.some(p=>p.ids.includes(id));
 function logHistory(action,t,pos){if(!t)return;state.history.unshift({id:t.id,title:t.title,artist:t.artist,at:Date.now(),pos:Math.round(pos||0),action});if(state.history.length>150)state.history.length=150;save()}
 function saveSession(){const t=byId(currentId);if(!t)return;state.session={id:currentId,pos:Engine.time(),queue,qi,smart:state.settings.smart,repeat:state.repeat,rate:state.settings.rate,vol:state.settings.volume,theme:state.theme,at:Date.now()};save()}
@@ -478,6 +514,10 @@ let ytPlayer=null,ytCur=null,loadCb=()=>{};
 function loadYTApi(){return new Promise(res=>{if(window.YT&&window.YT.Player)return res();const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(p)try{p()}catch(_){};res()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>res();document.head.appendChild(s);setTimeout(res,6000)})}
 async function ensureYT(id){await loadYTApi();if(!(window.YT&&window.YT.Player))throw 0;if(ytPlayer)return ytPlayer;
 return new Promise((res,rej)=>{try{ytPlayer=new YT.Player('ytPlayer',{width:360,height:200,videoId:id,playerVars:{controls:0,playsinline:1,rel:0},events:{onReady:()=>{try{ytPlayer.setVolume(state.settings.muted?0:state.settings.volume)}catch(_){};res(ytPlayer)},onStateChange:e=>{if(e.data===YT.PlayerState.BUFFERING&&ytCur===currentId)loadCb(true);if(e.data===YT.PlayerState.PLAYING&&ytCur===currentId){loadCb(false);const d=ytPlayer.getDuration();if(d>0){const t=byId(ytCur);if(t){t.dur=Math.round(d);refreshDurations(ytCur)}}}if(e.data===YT.PlayerState.ENDED&&ytCur===currentId)Engine.onEnded()},onError:()=>{loadCb(false);toast('YouTube blocked — opening');window.open(byId(ytCur)?.url,'_blank')}}});ytCur=id}catch(e){rej(e)}})}
+/* resolve full-track YouTube id via Piped (no Spotify) */
+async function resolveYT(t){if(t.url)return true;const q=t.ytQuery||(t.title+' '+t.artist+' official audio');
+for(const inst of PIPED){for(const filter of ['music_songs','videos']){try{const r=await fetch(inst+'/search?q='+encodeURIComponent(q)+'&filter='+filter);if(!r.ok)continue;const j=await r.json();const items=Array.isArray(j)?j:(j.items||[]);const hit=items.find(x=>x&&x.url&&x.url.includes('/watch?v='));if(hit){const id=(hit.url.match(/v=([\w-]{11})/)||[])[1];if(id){t.url='https://youtu.be/'+id;state.yt[t.id]=id;save();return true}}}catch(_){}}}
+return false}
 const Engine=(()=>{let ctx=null,rig=null,kind=null,track=null,playing=false,pos=0,anchor=0,sched=null,nextT=0,si=0,pat=null,onEnded=()=>{};const els=new Map();
 const api={get analyser(){return rig&&rig.analyser},get playing(){return playing},get kind(){return kind},set onEnded(f){onEnded=f},set onLoading(f){loadCb=f}};
 function ensure(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();rig=makeRig(ctx,true);return true}
@@ -493,7 +533,7 @@ el.addEventListener('canplay',()=>{if(track&&track.id===t.id)loadCb(false)});
 el.addEventListener('playing',()=>{if(track&&track.id===t.id)loadCb(false)});
 el.addEventListener('error',()=>{if(track&&track.id===t.id){if(!rec.retried){rec.retried=true;const s=el.src;el.removeAttribute('src');el.src=s;el.load();if(playing)el.play().catch(()=>{})}else{loadCb(false);toast('Stream unavailable');playing=false;paintLive()}}});
 try{el.load()}catch(_){};els.set(t.id,rec)}return rec.el}
-api.preload=id=>{const t=byId(id);if(!t||t.kind==='demo'||t.kind==='preview')return;if(t.kind==='yt'){loadYTApi();return}getEl(t)};
+api.preload=id=>{const t=byId(id);if(!t||t.kind==='demo')return;if(t.kind==='yt'){loadYTApi();return}getEl(t)};
 api.setTrack=t=>{stopAll();playing=false;track=t;kind=t.kind;pos=0;if(kind==='demo')pat=buildPattern(t);else if(kind==='yt'){ytCur=(t.url.match(/(?:v=|youtu\.be\/)([\w-]{11})/)||[])[1];if(ytPlayer)try{ytPlayer.stopVideo()}catch(_){}}else{const el=getEl(t);try{el.currentTime=0}catch(_){};el.playbackRate=rate();el.volume=state.settings.volume/100;el.muted=state.settings.muted}};
 api.play=async()=>{if(!track)return;stopAll();
 if(kind==='demo'){if(!ensure())return toast('No audio support');if(ctx.state==='suspended')ctx.resume();playing=true;anchor=ctx.currentTime-pos/rate();startSched();loadCb(false);paintLive();return}
@@ -511,13 +551,12 @@ api.stopAll=()=>{api.pause();stopActive()};return api})();
 async function renderOffline(t){const sr=32000,oc=new OfflineAudioContext(2,Math.ceil(t.dur*sr),sr),rig=makeRig(oc,false),pat=buildPattern(t),base=60/pat.bpm/2;for(let i=0;i*base<t.dur;i++)step(rig,pat,i,i*base,1);return oc.startRendering()}
 function encodeWav(b){const ch=b.numberOfChannels,len=b.length,sr=b.sampleRate,bytes=44+len*ch*2,ab=new ArrayBuffer(bytes),v=new DataView(ab);const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};ws(0,'RIFF');v.setUint32(4,bytes-8,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,len*ch*2,true);let o=44;const ds=[];for(let c=0;c<ch;c++)ds.push(b.getChannelData(c));for(let i=0;i<len;i++)for(let c=0;c<ch;c++){let s=clamp(ds[c][i],-1,1);v.setInt16(o,s<0?s*0x8000:s*0x7FFF,true);o+=2}return ab}
 function saveBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-/* queue */
 let queue=tracks.filter(t=>!isWeb(t)&&!isTTH(t)).map(t=>t.id),qi=0,currentId=queue[0],sleepEndsAt=0;
 function warmNext(){[1,2,3].forEach(k=>{const id=queue[(qi+k)%queue.length];if(id&&id!==currentId)Engine.preload(id)})}
 async function playTrack(id,ctxIds,fromPos){const t=byId(id);if(!t)return;
 if(ctxIds&&ctxIds.length){queue=ctxIds.slice();qi=queue.indexOf(id);if(qi<0){queue.unshift(id);qi=0}}else{qi=queue.indexOf(id);if(qi<0){queue=[id,...queue];qi=0}}
 currentId=id;state.plays[id]=(state.plays[id]||0)+1;state.lastPlayed[id]=Date.now();logHistory('play',t,fromPos||0);save();
-if(isTTH(t)&&!t.url){setArtLoading(true);const ok=await resolvePreview(t);if(!ok){setArtLoading(false);toast('Preview unavailable — opening Spotify');window.open('https://open.spotify.com/search/'+encodeURIComponent(t.title+' '+t.artist),'_blank');return}}
+if(t.kind==='yt'&&!t.url){setArtLoading(true);const ok=await resolveYT(t);if(!ok){setArtLoading(false);toast('Could not find full track — opening YouTube');window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(t.title+' '+t.artist),'_blank');return}}
 setArtLoading(true);Engine.setTrack(t);if(fromPos)Engine.seek(fromPos);Engine.play();applyTrackUI(t);mediaSession(t);ensureArt(t);warmNext();hideResume();
 if($('full').classList.contains('open'))ensureLyrics(t)}
 function smartPick(){const cur=byId(currentId);const pool=queue.filter(i=>i!==currentId&&byId(i));if(!pool.length)return null;const ws=pool.map(i=>{const t=byId(i);let w=1+(state.plays[i]||0)*2.5;w+=t.tags.filter(x=>cur.tags.includes(x)).length*1.6;if(t.region===cur.region)w+=2.2;if(Date.now()-(state.lastPlayed[i]||0)<12e4)w*=.25;return w});let s=ws.reduce((a,b)=>a+b,0),r=Math.random()*s;for(let i=0;i<pool.length;i++){r-=ws[i];if(r<=0)return pool[i]}return pool[pool.length-1]}
@@ -530,29 +569,26 @@ function setArtLoading(on){$('miniArtWrap').classList.toggle('loading',on);$('co
 Engine.onLoading=on=>setArtLoading(on);
 function mediaSession(t){if(!('mediaSession'in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album,artwork:[{src:t.cover,sizes:'320x320',type:'image/png'}]});navigator.mediaSession.playbackState=Engine.playing?'playing':'paused';
 navigator.mediaSession.setActionHandler('play',()=>Engine.play());navigator.mediaSession.setActionHandler('pause',()=>Engine.pause());navigator.mediaSession.setActionHandler('previoustrack',prevTrack);navigator.mediaSession.setActionHandler('nexttrack',()=>nextTrack(false));navigator.mediaSession.setActionHandler('seekto',d=>{if(d.seekTime!=null)Engine.seek(d.seekTime)});navigator.mediaSession.setActionHandler('seekbackward',()=>Engine.seek(Engine.time()-5));navigator.mediaSession.setActionHandler('seekforward',()=>Engine.seek(Engine.time()+5))}catch(_){}}
-/* artwork + preview resolution (Apple CDN) */
 function applyCover(t,url){t.cover=url;state.art[t.id]=url;save();if(currentId===t.id){$('miniArt').src=url;$('fpArt').src=url;pipDraw()}document.querySelectorAll(`[data-row="${t.id}"] img,.wtile img[data-w="${t.id}"]`).forEach(i=>i.src=url)}
 const cleanQ=t=>(t.artist.split(/[,&]/)[0].trim()+' '+t.title.replace(/\(.*?\)|\[.*?\]/g,'').replace(/from .*/i,'').trim()).trim();
-async function itunes(t){try{const r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(cleanQ(t))+'&media=music&limit=5');if(!r.ok)return null;const j=await r.json();const res=j.results||[];if(!res.length)return null;
-const score=it=>overlap(it.trackName||'',t.title)+overlap(it.artistName||'',t.artist);
-res.sort((a,b)=>score(b)-score(a));return res[0]}catch(_){return null}}
-async function resolvePreview(t){if(t.url)return true;const it=await itunes(t);if(it&&it.previewUrl){t.url=it.previewUrl;if(it.artworkUrl100)applyCover(t,it.artworkUrl100.replace('100x100','600x600'));return true}return false}
+async function itunes(t){try{const r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(t.coverQuery||cleanQ(t))+'&media=music&limit=5');if(!r.ok)return null;const j=await r.json();const res=j.results||[];if(!res.length)return null;const score=it=>overlap(it.trackName||'',t.title)+overlap(it.artistName||'',t.artist);res.sort((a,b)=>score(b)-score(a));return res[0]}catch(_){return null}}
 async function ensureArt(t){if(!t||state.art[t.id])return;
-if(isTTH(t)){await resolvePreview(t);return}
-if(isWeb(t))return;
-if(t.kind==='yt'){try{const r=await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent(t.url)+'&format=json');if(r.ok){const j=await r.json();if(j.thumbnail_url)applyCover(t,j.thumbnail_url.replace('hqdefault','maxresdefault'))}}catch(_){}return}
-if(t.kind!=='stream')return;const it=await itunes(t);if(it&&it.artworkUrl100)applyCover(t,it.artworkUrl100.replace('100x100','600x600'))}
+if(t.kind==='yt'&&t.url){try{const r=await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent(t.url)+'&format=json');if(r.ok){const j=await r.json();if(j.thumbnail_url){applyCover(t,j.thumbnail_url.replace('hqdefault','maxresdefault'));return}}}catch(_){}}
+if(isWeb(t)&&t.kind!=='yt')return;
+const it=await itunes(t);if(it&&it.artworkUrl100)applyCover(t,it.artworkUrl100.replace('100x100','600x600'))}
 let devAvatar=null;async function resolveDev(){if(devAvatar)return devAvatar;for(const p of ['https://api.allorigins.win/raw?url=','https://corsproxy.io/?url=']){try{const r=await fetch(p+encodeURIComponent(DEV_IBB));const d=new DOMParser().parseFromString(await r.text(),'text/html');const og=d.querySelector('meta[property="og:image"]');if(og&&og.content){devAvatar=og.content;return devAvatar}}catch(_){}}return devAvatar}
 const linkHealth={};
 function probeAudio(url,to=9000){return new Promise(res=>{const a=new Audio();a.preload='metadata';a.referrerPolicy='no-referrer';const t=setTimeout(()=>{a.src='';res(false)},to);a.onloadedmetadata=()=>{clearTimeout(t);const ok=isFinite(a.duration)&&a.duration>0;a.src='';res(ok)};a.onerror=()=>{clearTimeout(t);res(false)};a.src=url})}
-async function probeLink(t){if(!t)return;if(t.kind==='demo'){linkHealth[t.id]='ok';return true}if(t.kind==='preview'){const ok=await resolvePreview(t);linkHealth[t.id]=ok?'ok':'bad';return ok}if(t.kind==='yt'){try{const r=await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent(t.url)+'&format=json');linkHealth[t.id]=r.ok?'ok':'bad'}catch(_){linkHealth[t.id]='bad'}return linkHealth[t.id]==='ok'}const ok=await probeAudio(t.url);linkHealth[t.id]=ok?'ok':'bad';return ok}
+async function probeLink(t){if(!t)return;if(t.kind==='demo'){linkHealth[t.id]='ok';return true}if(t.kind==='yt'){if(!t.url){const ok=await resolveYT(t);linkHealth[t.id]=ok?'ok':'bad';return ok}linkHealth[t.id]='ok';return true}const ok=await probeAudio(t.url);linkHealth[t.id]=ok?'ok':'bad';return ok}
 async function checkAllLinks(){for(const t of tracks.filter(x=>x.kind!=='demo'&&!isTTH(x))){await probeLink(t);if(sheetKind==='links')renderLinksSheet();if(page==='home')renderWeb()}toast('Link check complete')}
 function renderLinksSheet(){const b=$('sheetBody');if(sheetKind!=='links')return;b.innerHTML=`<p class="note">Live reachability of every source.</p>`+tracks.filter(t=>t.kind!=='demo'&&!isTTH(t)).map(t=>{const h=linkHealth[t.id];const bd=h==='ok'?'<span class="vbadge ok">OK</span>':h==='bad'?'<span class="vbadge bad">FAIL</span>':'<span class="vbadge warn">…</span>';return `<div class="vrow"><img src="${t.cover}" style="width:38px;height:38px;border-radius:9px;object-fit:cover"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div>${bd}</div>`}).join('')+`<button class="btn pri wide" data-action="check-links">${IC.refresh}Re-check</button>`}
 const webList=()=>tracks.filter(t=>isWeb(t)&&linkHealth[t.id]!=='bad');
-function renderWeb(){const l=webList();$('webCount').textContent=l.length+' verified';const sc=$('webScroll');const st=sc.scrollTop;sc.innerHTML=l.map(t=>{const live=t.id===currentId;return `<div class="wtile" data-w="${t.id}" data-action="play-track" data-id="${t.id}" data-ctx="web"><img data-w="${t.id}" src="${t.cover}"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}${t.credit?' · '+esc(t.credit):''}</div></div><button class="pb" data-playbtn data-action="tile-play" data-id="${t.id}">${live&&Engine.playing?IC.pause:IC.play}</button></div>`}).join('')||`<div class="empty">${IC.globe}Checking…</div>`;sc.scrollTop=st}
-async function loadWebSources(){tracks.filter(isWeb).forEach(t=>{if(linkHealth[t.id]===undefined)linkHealth[t.id]='ok'});renderWeb();for(const t of tracks.filter(x=>isWeb(x)&&x.url.includes('incompetech')))await probeLink(t);renderWeb()}
-/* TTH grid */
+function renderWeb(){const l=webList();$('webCount').textContent=l.length+' tracks';const sc=$('webScroll');const st=sc.scrollTop;sc.innerHTML=l.map(t=>{const live=t.id===currentId;return `<div class="wtile" data-w="${t.id}" data-action="play-track" data-id="${t.id}" data-ctx="web"><img data-w="${t.id}" src="${t.cover}"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}${t.credit?' · '+esc(t.credit):''}</div></div><button class="pb" data-playbtn data-action="tile-play" data-id="${t.id}">${live&&Engine.playing?IC.pause:IC.play}</button></div>`}).join('')||`<div class="empty">${IC.globe}Loading…</div>`;sc.scrollTop=st}
+async function loadWebSources(){tracks.filter(isWeb).forEach(t=>{if(linkHealth[t.id]===undefined)linkHealth[t.id]='ok'});renderWeb();for(const t of tracks.filter(x=>isWeb(x)&&x.url&&x.url.includes('incompetech')))await probeLink(t);renderWeb()}
 function renderTTH(){const l=tracks.filter(isTTH);$('tthCount').textContent=l.length+' tracks';$('tthGrid').innerHTML=l.map(t=>{const live=t.id===currentId;return `<div class="stile ${live?'live':''}" data-row="${t.id}" data-action="play-track" data-id="${t.id}" data-ctx="tth" title="${esc(t.title)} — ${esc(t.artist)}"><img src="${t.cover}"><span class="tag">TTH</span><div class="ov"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div><button class="pb" data-playbtn data-action="tile-play" data-id="${t.id}">${live&&Engine.playing?IC.pause:IC.play}</button></div>`}).join('');l.forEach(ensureArt)}
+/* albums */
+function albumList(){return ALBUMS.map(a=>{const ts=a.ids.map(byId).filter(Boolean);return{...a,ids:ts.map(t=>t.id),artist:ts[0]?ts[0].artist:'Various',cover:ts[0]?ts[0].cover:makeCover(hashSeed(a.id),0,2),count:ts.length}})}
+function albumSheet(id){const a=albumList().find(x=>x.id===id);if(!a)return;openSheet(a.name,`<div class="albumhero"><img src="${a.cover}"><div><div class="n">${esc(a.name)}</div><div class="s">${a.count} tracks</div><button class="btn emb" data-action="play-ids" data-ids='${JSON.stringify(a.ids)}'>${IC.play}Play all</button></div></div>`+a.ids.map(byId).filter(Boolean).map(trackRow).join(''),{kind:'album'})}
 /* lyrics */
 const lyricCache={},lyricMeta={};
 const norm=s=>String(s).toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -565,17 +601,17 @@ function ensureLyrics(t){if(!t)return;
 if(state.lyricOverride[t.id]){const l=String(state.lyricOverride[t.id]).split(/\n+/).map(s=>s.trim()).filter(Boolean);lyricCache[t.id]={lines:distribute(l,t.dur),src:'override'};lyricMeta[t.id]={status:'override',identity:1,meta:true,query:t.artist+' — '+t.title,source:'override'};renderLyrics();return}
 if(lyricCache[t.id]){renderLyrics();return}
 const e=lyricEntry(t);
-if(e&&e.lrc){lyricCache[t.id]={lines:e.lrc,src:'local'};lyricMeta[t.id]={status:'verified',identity:1,meta:true,query:t.artist+' — '+t.title,source:'lyrics.js'};renderLyrics();return}
-if(e&&e.instrumental){lyricCache[t.id]={lines:[[0,'[Instrumental]']],src:'instrumental'};lyricMeta[t.id]={status:'instrumental',identity:1,meta:true,query:t.artist+' — '+t.title,source:'lyrics.js'};renderLyrics();return}
+if(e&&e.lrc){lyricCache[t.id]={lines:e.lrc,src:'local'};lyricMeta[t.id]={status:'verified',identity:1,meta:true,query:t.artist+' — '+t.title,source:'local'};renderLyrics();return}
+if(e&&e.instrumental){lyricCache[t.id]={lines:[[0,'[Instrumental]']],src:'instrumental'};lyricMeta[t.id]={status:'instrumental',identity:1,meta:true,query:t.artist+' — '+t.title,source:'local'};renderLyrics();return}
 lyricCache[t.id]={lines:[[0,'Loading & verifying lyrics…']],src:'loading'};renderLyrics();
-(async()=>{const ident=1;const meta=await metaCheck(t.artist,t.title);if(currentId!==t.id)return;
+(async()=>{const meta=await metaCheck(t.artist,t.title);if(currentId!==t.id)return;
 const a=e?.fetch?.artist||t.artist,ti=e?.fetch?.title||t.title;let lines=null;
 try{const r=await fetch('https://api.lyrics.ovh/v1/'+encodeURIComponent(a)+'/'+encodeURIComponent(ti));if(r.ok){const j=await r.json();if(j.lyrics)lines=j.lyrics.split(/\n+/).map(s=>s.trim()).filter(Boolean)}}catch(_){}
 if(currentId!==t.id)return;
-if(lines){lyricCache[t.id]={lines:distribute(lines,t.dur),src:'lyrics.ovh'};lyricMeta[t.id]={status:meta?'verified':'partial',identity:ident,meta,query:a+' — '+ti,source:'catalog'}}
-else{lyricCache[t.id]={lines:[[0,'Lyrics unavailable.']],src:'none'};lyricMeta[t.id]={status:'unverified',identity:ident,meta,query:a+' — '+ti,source:'catalog'}}
+if(lines){lyricCache[t.id]={lines:distribute(lines,t.dur),src:'lyrics.ovh'};lyricMeta[t.id]={status:meta?'verified':'partial',identity:1,meta,query:a+' — '+ti,source:'catalog'}}
+else{lyricCache[t.id]={lines:[[0,'Lyrics unavailable.']],src:'none'};lyricMeta[t.id]={status:'unverified',identity:1,meta,query:a+' — '+ti,source:'catalog'}}
 renderLyrics()})()}
-function lyricLabel(src,st){if(src==='instrumental')return IC.music+'Instrumental';if(src==='override')return IC.verified+'Your override';if(src==='local')return IC.verified+'Local';if(src==='lyrics.ovh')return (st==='verified'?IC.verified:IC.info)+(st==='verified'?'Verified · lyrics.ovh':'Review identity');if(src==='loading')return IC.refresh+'Verifying…';return IC.info+'Unavailable'}
+function lyricLabel(src,st){if(src==='instrumental')return IC.music+'Instrumental — no lyrics';if(src==='override')return IC.verified+'Your override';if(src==='local')return IC.verified+'Local';if(src==='lyrics.ovh')return (st==='verified'?IC.verified:IC.info)+(st==='verified'?'Verified · lyrics.ovh':'Review identity');if(src==='loading')return IC.refresh+'Verifying…';return IC.info+'Unavailable'}
 function renderLyrics(){const t=byId(currentId),box=$('lyricScroll'),d=t&&lyricCache[t.id],m=t&&lyricMeta[t.id];$('lyricLabel').innerHTML=lyricLabel(d?d.src:'loading',m?m.status:'');if(!d){box.innerHTML='<div class="lyricload">Loading…</div>';return}box.innerHTML=d.lines.map(([tm,tx])=>`<div class="lyricline" data-action="lyric-seek" data-t="${tm}">${esc(tx)}</div>`).join('');scrollLyric(true)}
 let lastLyricScroll=0;$('lyricScroll').addEventListener('scroll',()=>{lastLyricScroll=Date.now()},{passive:true});
 function activeLyricIdx(){const t=byId(currentId),d=t&&lyricCache[t.id];if(!d)return-1;const n=Engine.time();let i=-1;for(let k=0;k<d.lines.length;k++)if(n>=d.lines[k][0])i=k;return i}
@@ -586,7 +622,6 @@ const moodOf=t=>t.tags.includes('energy')?'energy':(t.tags.includes('focus')||t.
 async function aiFetch(p){const c=new AbortController();const to=setTimeout(()=>c.abort(),6500);try{const k=(state.settings.aiKey||'').trim();const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(p)+(k?'?token='+encodeURIComponent(k):''),{signal:c.signal});clearTimeout(to);return r.ok?await r.text():null}catch(_){clearTimeout(to);return null}}
 async function aiInfo(t){if(state.info[t.id])return openSheet('About',infoHtml(t),{kind:'info'});state.info[t.id]=`${t.title} — ${t.bpm||100} BPM ${moodOf(t)} groove.`;save();openSheet('About',infoHtml(t),{kind:'info'});const x=await aiFetch(`2 sentences on the mood of "${t.title}" by ${t.artist}.`);if(x&&x.trim().length>20){state.info[t.id]=x.trim().slice(0,400);save();if(sheetOpen&&sheetKind==='info')$('sheetBody').innerHTML=infoHtml(t)}}
 const infoHtml=t=>`<div class="albumhero"><img src="${t.cover}"><div><div class="n">${esc(t.title)}</div><div class="s">${esc(t.artist)}</div></div></div><p style="font-size:13.5px;line-height:1.65;color:var(--muted)">${esc(state.info[t.id]||'')}</p><p class="note">${IC.spark}AI Notes</p>`;
-/* renderers */
 const PAGES=['home','library','search','download','studio'];
 let page='home',homeFilter='all',libTab='albums',libFavOnly=false,libSort=0,libView='grid',libQuery='',searchTab='smart',fpTab='player';
 function navTo(p){page=p;PAGES.forEach(k=>$('page-'+k).classList.toggle('active',k===p));document.querySelectorAll('.nitem').forEach(n=>n.classList.toggle('on',n.dataset.page===p));window.scrollTo(0,0);if(p==='library')renderLibrary();if(p==='studio')renderStudio();if(p==='download')renderDownload();if(p==='search')renderSearchPanel();if(p==='home'){renderHome();renderWeb();renderTTH()}}
@@ -595,15 +630,14 @@ const HOME_CHIPS=[['all','All'],['night','Late night'],['drive','Drive'],['focus
 const homeList=()=>tracks.filter(t=>!isWeb(t)&&!isTTH(t)&&(homeFilter==='all'||t.tags.includes(homeFilter)));
 function renderHome(){$('homeChips').innerHTML=HOME_CHIPS.map(([k,l])=>`<button class="chip ${homeFilter===k?'on':''}" data-action="home-chip" data-k="${k}">${l}</button>`).join('');const l=homeList();$('homeCount').textContent=l.length+' tracks';
 $('songGrid').innerHTML=l.map(t=>{const live=t.id===currentId;return `<div class="stile ${live?'live':''}" data-row="${t.id}" data-action="play-track" data-id="${t.id}" data-ctx="home" title="${esc(t.title)} — ${esc(t.artist)}"><img src="${t.cover}"><div class="ov"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div><button class="pb" data-playbtn data-action="tile-play" data-id="${t.id}">${live&&Engine.playing?IC.pause:IC.play}</button></div>`}).join('')||`<div class="empty">${IC.music}Add a tile in CATALOG.</div>`;
-$('homeAlbums').innerHTML=albumList().map(a=>`<div class="acard" data-action="open-album" data-album="${esc(a.name)}"><img src="${a.cover}"><div class="n">${esc(a.name)}</div><div class="s">${esc(a.artist)}</div></div>`).join('');l.forEach(ensureArt)}
-const durHtml=(t,live)=>live?`<span class="roweq"><i></i><i></i><i></i></span>${Engine.playing?'Playing':'Paused'}`:fmt(t.dur)+(t.kind==='file'?' · Yours':t.kind==='yt'?' · YT':isWeb(t)?' · Web':isTTH(t)?' · Preview':t.kind==='demo'?' · Preview':'');
-function albumList(){const m=new Map();tracks.forEach(t=>{const k=t.album||'Singles';if(!m.has(k))m.set(k,{name:k,artist:t.artist,cover:t.cover,ids:[]});m.get(k).ids.push(t.id)});return[...m.values()]}
+$('homeAlbums').innerHTML=albumList().map(a=>`<div class="acard" data-action="open-album" data-album="${a.id}"><img src="${a.cover}"><div class="n">${esc(a.name)}</div><div class="s">${a.count} tracks</div></div>`).join('');l.forEach(ensureArt)}
+const durHtml=(t,live)=>live?`<span class="roweq"><i></i><i></i><i></i></span>${Engine.playing?'Playing':'Paused'}`:fmt(t.dur)+(t.kind==='file'?' · Yours':t.kind==='yt'?' · Full':isWeb(t)?' · FDM':'');
 function renderLibTabs(){$('libTabs').innerHTML=['Artists','Albums','Tracks','Playlists'].map(t=>`<button class="libtab ${libTab===t.toLowerCase()?'on':''}" data-action="lib-tab" data-t="${t.toLowerCase()}">${t}</button>`).join('')+`<button class="libtab" style="margin-left:auto" data-action="lib-filter">${IC.filter}</button>`}
 function sortItems(a,kf){const k=kf||(x=>x.title||x.name||'');const r=[...a];if(libSort===0)r.sort((x,y)=>k(x).localeCompare(k(y)));else if(libSort===1)r.sort((x,y)=>k(y).localeCompare(k(x)));else r.reverse();return r}
 function renderLibrary(){renderLibTabs();$('favFilterBtn').innerHTML=IC.heart+(libFavOnly?'Favorites':'Favorite');$('favFilterBtn').classList.toggle('on',libFavOnly);$('sortBtn').innerHTML=libSort===0?'Name ↑':libSort===1?'Name ↓':'Recent';$('viewBtn').innerHTML=libView==='grid'?IC.list:IC.grid;
 const q=libQuery.trim().toLowerCase(),match=t=>!q||(t.title+' '+t.artist+' '+t.album).toLowerCase().includes(q),favOk=t=>!libFavOnly||isFav(t.id);let html='';
 if(libTab==='tracks')html=sortItems(tracks.filter(t=>match(t)&&favOk(t))).map(trackRow).join('')||emptyMsg('No tracks.');
-else if(libTab==='albums'){const al=sortItems(albumList().filter(a=>(!q||(a.name+' '+a.artist).toLowerCase().includes(q))&&(!libFavOnly||a.ids.some(isFav))),a=>a.name);html=libView==='grid'?`<div class="albumgrid">${al.map(a=>`<div class="acard" data-action="open-album" data-album="${esc(a.name)}"><img src="${a.cover}"><div class="n">${esc(a.name)}</div><div class="s">${esc(a.artist)} · ${a.ids.length}</div></div>`).join('')}</div>`:al.map(a=>`<div class="lrow" data-action="open-album" data-album="${esc(a.name)}"><img src="${a.cover}"><div class="meta"><div class="t">${esc(a.name)}</div><div class="a">${esc(a.artist)} · ${a.ids.length}</div></div>${IC.chevD}</div>`).join('');if(!al.length)html=emptyMsg('No albums.')}
+else if(libTab==='albums'){const al=sortItems(albumList().filter(a=>!q||a.name.toLowerCase().includes(q)),a=>a.name);html=libView==='grid'?`<div class="albumgrid">${al.map(a=>`<div class="acard" data-action="open-album" data-album="${a.id}"><img src="${a.cover}"><div class="n">${esc(a.name)}</div><div class="s">${a.count} tracks</div></div>`).join('')}</div>`:al.map(a=>`<div class="lrow" data-action="open-album" data-album="${a.id}"><img src="${a.cover}"><div class="meta"><div class="t">${esc(a.name)}</div><div class="a">${a.count} tracks</div></div>${IC.chevD}</div>`).join('');if(!al.length)html=emptyMsg('No albums.')}
 else if(libTab==='artists'){const m=new Map();tracks.filter(t=>match(t)&&favOk(t)).forEach(t=>{if(!m.has(t.artist))m.set(t.artist,{name:t.artist,cover:t.cover,ids:[]});m.get(t.artist).ids.push(t.id)});html=sortItems([...m.values()],a=>a.name).map(a=>`<div class="lrow artistrow" data-action="artist-play" data-artist="${esc(a.name)}"><img class="avatar" src="${a.cover}"><div class="meta"><div class="t">${esc(a.name)}</div><div class="a">${a.ids.length} tracks</div></div><button class="miniplay" data-action="artist-play" data-artist="${esc(a.name)}">${IC.play}</button></div>`).join('')||emptyMsg('No artists.')}
 else{const pl=state.playlists.filter(p=>!q||p.name.toLowerCase().includes(q));html=`<div class="albumgrid">`+pl.map(p=>`<div class="plcard" style="${palV(PAL[(p.pal??1)%10])}" data-action="open-pl" data-pl="${p.id}"><span class="badge">${IC.music}</span><div class="pn">${esc(p.name)}</div><div class="pc">${p.ids.length} tracks</div></div>`).join('')+`<button class="newpl" data-action="new-pl">${IC.plus}New playlist</button></div>`}
 $('libContent').innerHTML=html}
@@ -615,9 +649,8 @@ const NEWS=[{src:'Nightwire',date:'Dec 27, 2026',h:'Ashe tops the Global chart',
 function renderSearchPanel(){$('searchSeg').innerHTML=`<button class="${searchTab==='smart'?'on':''}" data-action="search-tab" data-t="smart">${IC.spark}Smart Match</button><button class="${searchTab==='live'?'on':''}" data-action="search-tab" data-t="live">${IC.globe}Live Web</button>`;$('smartPanel').classList.toggle('hidden',searchTab!=='smart');$('livePanel').classList.toggle('hidden',searchTab!=='live');if(searchTab==='live')$('livePanel').innerHTML=NEWS.map(n=>`<div class="newscard"><div class="src"><span class="dot"></span>${n.src} · ${n.date}</div><h3>${n.h}</h3><p>${n.p}</p><button class="act" data-action="news-vibe" data-vibe="${n.vibe}">${IC.play}Play ${n.tag}</button></div>`).join('')}
 function renderVibeGrid(){$('vibeChips').innerHTML=VIBES.map(v=>`<button class="chip" data-action="vibe-chip" data-vibe="${v.id}">${v.name}</button>`).join('');$('searchResults').innerHTML=`<div class="sechead"><span class="sect">Explore by vibe</span><span class="secmeta">${tracks.length} indexed</span></div><div class="vibegrid">${VIBES.map(v=>{const n=tracks.filter(t=>v.tags.some(x=>t.tags.includes(x))).length;return `<div class="vcard" style="${palV(PAL[v.pal])}" data-action="vibe-card" data-vibe="${v.id}"><div class="vn">${v.name}</div><div class="vc">${n} matches</div></div>`}).join('')}</div>`}
 function runMatch(q,vid){const v=vid?VIBES.find(x=>x.id===vid):null;const tk=(q||'').toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);const vt=v?v.tags:tk.filter(x=>VIBES.some(y=>y.tags.includes(x)));const sc=tracks.map(t=>{let s=0;const h=(t.title+' '+t.artist+' '+t.album+' '+t.tags.join(' ')).toLowerCase();tk.forEach(x=>{if(h.includes(x))s+=2});vt.forEach(x=>{if(t.tags.includes(x))s+=3});return{t,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);const label=v?v.name:(q||'vibe');if(!sc.length){$('searchResults').innerHTML=`<div class="sechead"><span class="sect">No matches</span><button class="pill" data-action="match-reset">Clear</button></div>`;return}const mx=sc[0].s;$('searchResults').dataset.ids=JSON.stringify(sc.map(x=>x.t.id));$('searchResults').innerHTML=`<div class="sechead"><span class="sect">Matches “${esc(label)}”</span><button class="pill" data-action="match-reset">Clear</button></div>`+sc.map(({t,s})=>`<div class="rrow" data-action="play-track" data-id="${t.id}" data-ctx="match"><img src="${t.cover}"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div><span class="pct">${Math.min(98,Math.round(46+52*s/mx))}%</span><button class="miniplay" data-action="play-track" data-id="${t.id}" data-ctx="match">${IC.play}</button></div>`).join('');toast(`Matched ${sc.length}`)}
-function renderDownload(){$('dlCount').textContent=tracks.length+' tracks';$('dlList').innerHTML=tracks.map(t=>{const done=state.downloaded.includes(t.id),busy=dlBusy.has(t.id);return `<div class="dlrow"><img src="${t.cover}"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)} · ${fmt(t.dur)}</div></div><button class="dlbtn ${busy?'busy':done?'done':''}" data-action="download" data-id="${t.id}">${busy?IC.refresh:done?IC.check:IC.download}</button></div>`}).join('');$('dlNote').textContent='Web/CC save from source; previews render WAV; TTH previews save from Apple; uploads keep original.'}
+function renderDownload(){$('dlCount').textContent=tracks.length+' tracks';$('dlList').innerHTML=tracks.map(t=>{const done=state.downloaded.includes(t.id),busy=dlBusy.has(t.id);return `<div class="dlrow"><img src="${t.cover}"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)} · ${fmt(t.dur)}</div></div><button class="dlbtn ${busy?'busy':done?'done':''}" data-action="download" data-id="${t.id}">${busy?IC.refresh:done?IC.check:IC.download}</button></div>`}).join('');$('dlNote').textContent='FDM/CC save from source; YouTube tracks open on YouTube; uploads keep original.'}
 function renderStudio(){const f=tracks.filter(t=>t.kind==='file');$('uploadCount').textContent=f.length+' tracks';$('uploadList').innerHTML=f.length?f.map(t=>`<div class="lrow ${t.id===currentId?'live':''}" data-row="${t.id}" data-action="play-track" data-id="${t.id}" data-ctx="studio"><img src="${t.cover}"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div><span class="dur" data-dur>${durHtml(t,t.id===currentId)}</span><button class="ibtn" data-action="edit-track" data-id="${t.id}">${IC.edit}</button><button class="ibtn" data-action="del-track" data-id="${t.id}">${IC.trash}</button></div>`).join(''):emptyMsg('Nothing uploaded.');const b=f.reduce((s,t)=>s+(t.size||0),0);$('storageFill').style.width=clamp(b/(200*1048576)*100,0,100)+'%';$('storageLabel').textContent=(b/1048576).toFixed(1)+' MB';$('storageNote').textContent=dbOk?'On-device storage; survives reloads.':'Session only.'}
-/* player UI */
 function applyTrackUI(t){const p=PAL[t.pal%10];document.documentElement.style.setProperty('--tA',p.a);document.documentElement.style.setProperty('--tB',p.b);$('miniArt').src=t.cover;$('miniTitle').textContent=t.title;$('miniArtist').textContent=t.artist+(t.album?' · '+t.album:'');$('fpArt').src=t.cover;$('fpTitle').textContent=t.title;$('fpArtist').textContent=t.artist;$('timeDur').textContent=fmt(t.dur);$('fpTimeDur').textContent=fmt(t.dur);updateHeart();paintSeek(Engine.time(),t.dur);paintLive();pipDraw();if($('full').classList.contains('open'))ensureLyrics(t)}
 function updateHeart(){const s=inAnyPl(currentId)||isFav(currentId);$('fpHeart').innerHTML=s?IC.heartFill:IC.heart;$('fpHeart').classList.toggle('saved',s)}
 function paintLive(){const pl=Engine.playing;document.body.classList.toggle('is-playing',pl);$('playBtn').innerHTML=pl?IC.pause:IC.play;$('fpPlay').innerHTML=pl?IC.pause:IC.play;
@@ -633,7 +666,6 @@ el.addEventListener('pointercancel',()=>{drag=false;el.classList.remove('drag')}
 el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){Engine.seek(Engine.time()+5);e.preventDefault()}if(e.key==='ArrowLeft'){Engine.seek(Engine.time()-5);e.preventDefault()}});
 return()=>drag}
 const miniDrag=bindSeek($('seek'),$('seekTip')),fullDrag=bindSeek($('fpSeek'),$('fpSeekTip'));
-/* ±5s ONLY on full-player logo; mini logo opens full */
 function flash(el,txt){el.textContent=txt;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),600)}
 let waveMode=false,hintShown=false;
 function setWave(on){waveMode=on;$('coverCard').classList.toggle('wave',on);$('dotCover').classList.toggle('on',!on);$('dotWave').classList.toggle('on',on);if(on)sizeWave()}
@@ -647,7 +679,6 @@ if(Math.abs(dx)>46&&Math.abs(dx)>1.3*Math.abs(dy)&&dt<700){setWave(!waveMode);re
 if(Math.hypot(dx,dy)<12&&dt<500){const r=$('coverCard').getBoundingClientRect();const left=(e.clientX-r.left)<r.width/2;Engine.seek(Engine.time()+(left?-5:5));flash($('fpFlash'),left?'-5s':'+5s');saveSession()}});
 $('coverCard').addEventListener('pointercancel',()=>{swStart=null});
 $('coverCard').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setWave(!waveMode)}});
-/* PiP */
 let pipVideo=null,pipCanvas=null,pipCtx=null,pipImg=null,pipImgSrc='';
 function initPiP(){pipCanvas=document.createElement('canvas');pipCanvas.width=640;pipCanvas.height=360;pipCtx=pipCanvas.getContext('2d');pipVideo=document.createElement('video');pipVideo.muted=true;pipVideo.playsInline=true;pipVideo.autoplay=true;try{pipVideo.autoPictureInPicture=true}catch(_){}
 $('pipHost').appendChild(pipCanvas);$('pipHost').appendChild(pipVideo);try{pipVideo.srcObject=pipCanvas.captureStream(12)}catch(_){}
@@ -665,7 +696,6 @@ async function togglePiP(){try{if(document.pictureInPictureElement){await docume
 function autoPiP(){if(!pipVideo)initPiP();pipDraw();pipVideo.play().catch(()=>{});if(document.pictureInPictureEnabled&&!document.pictureInPictureElement)pipVideo.requestPictureInPicture().catch(()=>{})}
 function showResume(s){const t=byId(s.id);if(!t)return;$('resumeTxt').textContent='Resume: '+t.title+' · '+fmt(s.pos);$('resumeChip').classList.remove('hidden')}
 function hideResume(){$('resumeChip').classList.add('hidden')}
-/* sheets */
 let sheetOpen=false,sheetKind='';
 function openSheet(t,h,o={}){sheetKind=o.kind||'';$('sheetTitle').textContent=t;$('sheetBody').innerHTML=h;$('sheet').classList.toggle('half',!!o.half);$('scrim').classList.add('open');requestAnimationFrame(()=>$('sheet').classList.add('open'));sheetOpen=true}
 function closeSheet(){$('sheet').classList.remove('open');$('scrim').classList.remove('open');sheetOpen=false;sheetKind=''}
@@ -680,15 +710,13 @@ function menuSheet(id){const t=byId(id);if(!t)return;openSheet(t.title,`<div cla
 <button class="sh-row" data-action="download" data-id="${id}"><span class="ric">${IC.download}</span><span class="rt"><span class="l">Download</span></span></button>
 <button class="sh-row" data-action="share-id" data-id="${id}"><span class="ric">${IC.plane}</span><span class="rt"><span class="l">Share</span></span></button>
 <button class="sh-row" data-action="ai-info" data-id="${id}"><span class="ric">${IC.spark}</span><span class="rt"><span class="l">About</span></span></button>
-<button class="sh-row" data-action="open-album" data-album="${esc(t.album||'Singles')}"><span class="ric">${IC.lib}</span><span class="rt"><span class="l">View album</span></span></button>
 ${t.kind==='file'?`<button class="sh-row" data-action="edit-track" data-id="${id}"><span class="ric">${IC.edit}</span><span class="rt"><span class="l">Edit</span></span></button><button class="sh-row danger" data-action="del-track" data-id="${id}"><span class="ric">${IC.trash}</span><span class="rt"><span class="l">Delete</span></span></button>`:''}`,{kind:'menu'})}
 function renderQueueSheet(){const b=$('sheetBody');if(sheetKind!=='queue')return;b.innerHTML=`<div style="display:flex;gap:10px;margin-bottom:8px"><span class="secmeta">${queue.length} tracks</span><span style="flex:1"></span><button class="pill" data-action="queue-clear">Clear</button></div>`+queue.map((id,i)=>{const t=byId(id);if(!t)return'';return `<div class="qrow ${i===qi?'cur':''}" draggable="true" data-qi="${i}" data-action="q-play" data-i="${i}"><span class="grip">${IC.grip}</span><img src="${t.cover}"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div><span class="dur">${fmt(t.dur)}</span><button class="ibtn" data-action="q-up" data-i="${i}">${IC.up}</button><button class="ibtn" data-action="q-down" data-i="${i}">${IC.down}</button><button class="ibtn" data-action="q-remove" data-i="${i}">${IC.x}</button></div>`}).join('')}
 function openQueue(){openSheet('Queue','',{half:true,kind:'queue'});renderQueueSheet()}
-function albumSheet(n){const a=albumList().find(x=>x.name===n);if(!a)return;openSheet(a.name,`<div class="albumhero"><img src="${a.cover}"><div><div class="n">${esc(a.name)}</div><div class="s">${esc(a.artist)} · ${a.ids.length}</div><button class="btn emb" data-action="play-ids" data-ids='${JSON.stringify(a.ids)}'>${IC.play}Play all</button></div></div>`+a.ids.map(byId).filter(Boolean).map(trackRow).join(''),{kind:'album'})}
 function playlistSheet(pid){const p=state.playlists.find(x=>x.id===pid);if(!p)return;openSheet(p.name,`<div style="display:flex;gap:9px;margin-bottom:14px"><input class="txt" value="${esc(p.name)}" data-input="pl-rename" data-pl="${pid}"><button class="btn emb" data-action="play-ids" data-ids='${JSON.stringify(p.ids)}'>${IC.play}Play</button></div>`+(p.ids.length?p.ids.map(id=>{const t=byId(id);return t?`<div class="lrow" data-action="play-track" data-id="${id}" data-ctx="pl"><img src="${t.cover}"><div class="meta"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div><span class="dur">${fmt(t.dur)}</span><button class="ibtn" data-action="pl-remove" data-pl="${pid}" data-id="${id}">${IC.x}</button></div>`:''}).join(''):emptyMsg('Empty.'))+`<div class="sh-sec">Danger</div><button class="sh-row danger" data-action="pl-delete" data-pl="${pid}"><span class="ric">${IC.trash}</span><span class="rt"><span class="l">Delete playlist</span></span></button>`,{kind:'pl'})}
 function historySheet(){openSheet('History',`<p class="note">Your saved listening actions. Tap to replay from where you left.</p>`+(state.history.length?state.history.map((h,i)=>{const t=byId(h.id);return `<div class="hrow" data-action="history-play" data-i="${i}"><img src="${t?t.cover:makeCover(hashSeed(h.id),0,2)}"><div class="meta"><div class="t">${esc(h.title)}</div><div class="a">${esc(h.artist)} · ${h.action}${h.pos?' @ '+fmt(h.pos):''}</div></div><span class="when">${ago(h.at)}</span></div>`}).join(''):emptyMsg('No history yet.'))+`<div style="margin-top:12px"><button class="btn dgr wide" data-action="history-clear">${IC.trash}Clear history</button></div>`,{kind:'history'})}
 function helpSheet(){openSheet('Help',`<button class="sh-row" data-action="contact"><span class="ric">${IC.gmail}</span><span class="rt"><span class="l">Contact us ${IC.chevR}</span><span class="s">Gmail, Instagram, developer</span></span></button><button class="sh-row" data-action="check-links"><span class="ric">${IC.shield}</span><span class="rt"><span class="l">Check sound links</span></span></button><button class="sh-row" data-action="troubleshoot"><span class="ric">${IC.refresh}</span><span class="rt"><span class="l">Troubleshooting</span></span></button>`,{kind:'help'})}
-function troubleshootSheet(){openSheet('Troubleshooting',`<p style="font-size:13px;line-height:1.7;color:var(--muted)">Won’t start = network/source. Intense retries once, keeps one source at a time, shows dotted loader + blurred art while buffering, and keeps playing in background / PiP. TTH tiles play Apple previews; open Spotify for full tracks.</p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn ghost" style="flex:1" data-action="sheet-close">Close</button><button class="btn pri" style="flex:1" data-action="contact">${IC.gmail}Contact</button></div>`,{kind:'trouble'})}
+function troubleshootSheet(){openSheet('Troubleshooting',`<p style="font-size:13px;line-height:1.7;color:var(--muted)">Won’t start = network/source. Intense retries once, keeps one source at a time, shows dotted loader + blurred art while buffering, and keeps playing in background / PiP. TTH & album tracks resolve official full-length YouTube audio; FDM tracks are royalty-free with no lyrics.</p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn ghost" style="flex:1" data-action="sheet-close">Close</button><button class="btn pri" style="flex:1" data-action="contact">${IC.gmail}Contact</button></div>`,{kind:'trouble'})}
 function contactSheet(){openSheet('Contact us',`<button class="sh-row" data-action="mail"><span class="ric">${IC.gmail}</span><span class="rt"><span class="l">Gmail</span><span class="s">${GMAIL}</span></span>${IC.chevR}</button><button class="sh-row" data-action="ig-official"><span class="ric">${IC.instagram}</span><span class="rt"><span class="l">Instagram ${IC.verified}</span><span class="s">Official help</span></span>${IC.chevR}</button><button class="sh-row" data-action="developer"><span class="ric">${IC.instagram}</span><span class="rt"><span class="l">Developer ${IC.verified}</span></span>${IC.chevR}</button>`,{kind:'contact'})}
 function developerSheet(){openSheet('Developer',`<div class="devhead"><img class="devav" id="devAv" src="${devAvatar||makeAvatar('B')}"><div class="dn">Bhargav Pran Dihingia ${IC.verified}</div><div class="dr">Developer · Intense</div></div><button class="sh-row" data-action="ig-dev"><span class="ric">${IC.instagram}</span><span class="rt"><span class="l">@bhargavprandihingia ${IC.verified}</span></span>${IC.chevR}</button><button class="sh-row" data-action="mail"><span class="ric">${IC.gmail}</span><span class="rt"><span class="l">Email</span><span class="s">${GMAIL}</span></span>${IC.chevR}</button>`,{kind:'dev'});resolveDev().then(u=>{if(u&&sheetKind==='dev'){const i=$('devAv');if(i)i.src=u}})}
 function settingsSheet(){const s=state.settings,left=sleepEndsAt>Date.now()?fmt((sleepEndsAt-Date.now())/1000)+' left':'';
@@ -714,8 +742,7 @@ $('toastAct').addEventListener('click',()=>{if(undoFn){undoFn();undoFn=null}$('t
 const dlBusy=new Set();
 async function downloadTrack(id){const t=byId(id);if(!t||dlBusy.has(id))return;dlBusy.add(id);if(page==='download')renderDownload();toast('Preparing…');
 try{const safe=(t.artist+' - '+t.title).replace(/[\\/:*?"<>|]/g,'-');
-if(t.kind==='yt'){window.open(t.url,'_blank');toast('Opened YouTube')}
-else if(isTTH(t)){if(!t.url)await resolvePreview(t);if(!t.url)throw 0;const r=await fetch(t.url);saveBlob(await r.blob(),safe+'.m4a')}
+if(t.kind==='yt'){window.open(t.url||('https://www.youtube.com/results?search_query='+encodeURIComponent(t.title+' '+t.artist)),'_blank');toast('Opened YouTube')}
 else if(t.kind==='file'){const b=t.blob||memBlobs.get(id);if(!b)throw 0;saveBlob(b,safe+'.'+((b.type||'').split('/')[1]||'mp3').replace('mpeg','mp3'))}
 else if(t.kind==='stream'){const r=await fetch(t.url);if(!r.ok)throw 0;saveBlob(await r.blob(),safe+'.'+(t.url.split('.').pop().split('?')[0]||'mp3'))}
 else{const buf=await renderOffline(t);saveBlob(new Blob([encodeWav(buf)],{type:'audio/wav'}),safe+'.wav')}
@@ -737,7 +764,6 @@ case'check-links':openSheet('Sound link health','',{kind:'links'});renderLinksSh
 case'pip':togglePiP();break;
 case'resume-session':{const s=state.session;if(s)playTrack(s.id,s.queue,s.pos);hideResume();break}
 case'dismiss-resume':hideResume();break;
-case'open-spotify':window.open(SPOTIFY_TTH,'_blank');break;
 case'mail':location.href='mailto:'+GMAIL+'?subject='+encodeURIComponent('Intense — problem');break;
 case'ig-official':window.open(IG_OFFICIAL,'_blank');break;
 case'ig-dev':window.open(IG_DEV,'_blank');break;
@@ -854,7 +880,7 @@ const spc=$('fpSpectrum'),spx=spc.getContext('2d');let spH=new Array(48).fill(2)
 function sizeSpectrum(){const d=Math.min(1.5,devicePixelRatio||1);spc.width=Math.max(80,spc.clientWidth*d);spc.height=56*d}
 function rr2(x,a,b,w,h,r){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function mix(c1,c2,t){const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];const a=p(c1),b=p(c2);return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`}
-const liveSignal=()=>{const an=Engine.analyser;return an&&Engine.playing&&Engine.kind!=='stream'&&Engine.kind!=='yt'&&Engine.kind!=='preview'};
+const liveSignal=()=>{const an=Engine.analyser;return an&&Engine.playing&&Engine.kind!=='stream'&&Engine.kind!=='yt'};
 function drawSpectrum(){const w=spc.width,h=spc.height,n=spH.length;spx.clearRect(0,0,w,h);const an=Engine.analyser,d=new Uint8Array(128),live=liveSignal();if(live)an.getByteFrequencyData(d);const bw=w/n,t=byId(currentId),beat=((t&&t.bpm)||100)/60,now=Date.now()/1000;
 for(let i=0;i<n;i++){let tg;if(live)tg=Math.pow(d[Math.floor(i*1.8)+2]/255,1.3)*(h*.9)+3;else if(Engine.playing)tg=(Math.sin(now*beat*Math.PI+i*.55)*.5+.5)*(h*.55)+Math.pow(Math.sin(now*beat*Math.PI*2+i)*.5+.5,2)*(h*.35)+4;else tg=3+Math.sin(now/0.9+i*.5)*1.5;spH[i]+=(tg-spH[i])*.25;const tt=i/n,col=tt<.5?mix('#ff8f7a','#e11d48',tt*2):mix('#e11d48','#b91c1c',(tt-.5)*2);spx.fillStyle=col;spx.globalAlpha=.8;rr2(spx,i*bw+bw*.2,h-spH[i],bw*.6,spH[i],2);spx.fill()}spx.globalAlpha=1}
 const wvc=$('fpWave'),wvx=wvc.getContext('2d'),WM=140;let wH=new Array(WM).fill(.05),wB=new Array(56).fill(.05);
@@ -899,7 +925,7 @@ const recs=await idbAll();recs.forEach(rec=>{const m=state.fileMeta[rec.id];if(!
 state.playlists.forEach(p=>p.ids=p.ids.filter(byId));
 const sess=state.session;
 if(sess&&byId(sess.id)){queue=Array.isArray(sess.queue)&&sess.queue.length?sess.queue.filter(byId):tracks.filter(t=>!isWeb(t)&&!isTTH(t)).map(t=>t.id);qi=clamp(queue.indexOf(sess.id),0,queue.length-1);currentId=sess.id;state.settings.smart=sess.smart??state.settings.smart;state.repeat=sess.repeat??state.repeat;state.settings.rate=sess.rate??state.settings.rate;state.settings.volume=sess.vol??state.settings.volume;
-const t0=byId(currentId);if(!isTTH(t0)){Engine.setTrack(t0);Engine.seek(sess.pos||0)}applyTrackUI(t0);mediaSession(t0);ensureArt(t0);if((sess.pos||0)>4)showResume(sess)}
+const t0=byId(currentId);if(t0.kind!=='yt'||t0.url){Engine.setTrack(t0);Engine.seek(sess.pos||0)}applyTrackUI(t0);mediaSession(t0);ensureArt(t0);if((sess.pos||0)>4)showResume(sess)}
 else{queue=tracks.filter(t=>!isWeb(t)&&!isTTH(t)).map(t=>t.id);qi=0;currentId=queue[0];if(currentId){const t0=byId(currentId);applyTrackUI(t0);mediaSession(t0);ensureArt(t0)}}
 renderHome();renderTTH();paintLive();Engine.preload(currentId);warmNext();loadYTApi();resolveDev();loadWebSources();
 raf=requestAnimationFrame(loop);hideBoot();toast('Library ready')}
